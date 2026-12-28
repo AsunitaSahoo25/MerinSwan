@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MerenSwan — Web design &amp; development studio</title>
+  <meta name="description" content="MerenSwan designs and builds calm, fast, dependable websites for businesses. Clear process, sharp design, clean code.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eaf4fc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2356A8E0'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23FFFFFF' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='46' cy='18' r='5' fill='%231F6BA3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-on');}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared swan mark + icons -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="swan-mark" viewBox="19 3 38 35">
+      <g transform="scale(0.1)">
+        <path d="M552 232C512 258 462 272 404 268 352 264 296 284 264 320 244 344 232 358 246 360L470 360C524 350 550 304 552 232Z" fill="currentColor"/>
+        <path d="M288 332C330 300 420 288 514 254C488 306 420 336 356 339 324 339 303 337 288 332Z" fill="#000" opacity=".1"/>
+        <path d="M376 314C418 302 458 288 494 268" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+        <path d="M412 302C406 230 432 178 388 136 358 108 324 112 304 88" fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round"/>
+        <ellipse cx="300" cy="78" rx="28" ry="21.5" transform="rotate(-18 300 78)" fill="currentColor"/>
+        <path d="M277 70C256 72 230 82 210 100 230 106 256 105 275 98 284 92 285 79 277 70Z" fill="#56a8e0"/>
+        <circle cx="281" cy="76" r="6.5" fill="#1d6ea8"/>
+        <circle cx="300" cy="69" r="3.6" fill="#1f2d3a"/>
+      </g>
+    </symbol>
+    <symbol id="arrow-right" viewBox="0 0 16 16">
+      <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 16 16">
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="chevron-down" viewBox="0 0 16 16">
+      <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="close-icon" viewBox="0 0 16 16">
+      <path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24">
+      <path d="M4.5 5.5h15v10h-7.5L7 19v-3.5H4.5z M8.5 9.5h7 M8.5 12.2h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-map" viewBox="0 0 24 24">
+      <path d="M4 6.8 9.2 4.8l5.6 2 5.2-2v12.4l-5.2 2-5.6-2L4 17.2z M9.2 4.8v12.4 M14.8 6.8v12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-pen" viewBox="0 0 24 24">
+      <path d="m5 19 1-4.2L16.2 4.6l3.2 3.2L9.2 18z M14.4 6.4l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24">
+      <path d="m8.4 7.4-4.6 4.6 4.6 4.6 M15.6 7.4l4.6 4.6-4.6 4.6 M13.4 5.2l-2.8 13.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-launch" viewBox="0 0 24 24">
+      <path d="M20 4.5 3.8 10.8l6 2.4 2.3 6.2z M9.8 13.2 20 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="MerenSwan — back to top">
+        <svg class="brand-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+        <span class="brand-name">Meren<em>Swan</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="btn btn--primary nav-cta" href="#contact">Start a project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow rise" style="--d:0ms"><span class="eyebrow-dot" aria-hidden="true"></span>Web design &amp; development studio</p>
+          <h1 class="hero-title" id="hero-title" data-split>
+            <span class="line">Graceful on the</span>
+            <span class="line">surface. <em class="hero-accent">Solid<svg class="title-squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 14 C 30 2, 50 22, 76 12 S 122 2, 148 12 S 194 22, 220 12 S 266 2, 296 10"/></svg></em></span>
+            <span class="line">underneath.</span>
+          </h1>
+          <p class="hero-lead rise" style="--d:380ms">MerenSwan designs and builds websites that feel effortless to visit and dependable to run. A clear story, sharp design and clean code — all in one calm process.</p>
+          <div class="hero-actions rise" style="--d:470ms">
+            <a class="btn btn--primary" href="#contact" data-magnetic>Start a project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a class="btn btn--ghost" href="#work" data-magnetic>See selected work</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-stage">
+            <span class="hero-moon"></span>
+            <span class="hero-ripple" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img class="hero-swan" src="assets/swan.png" width="489" height="600" alt="" data-blink="assets/swan-blink.png">
+          </span>
+
+          <span class="swan-bubble" data-swan-bubble>
+            <span class="bubble-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bubble-text">Hello. I am your guide.</span>
+          </span>
+          <span class="hero-chip hero-chip--1" style="--d:.75s">Web design</span>
+          <span class="hero-chip hero-chip--2" style="--d:.9s">Web development</span>
+          <span class="hero-chip hero-chip--3" style="--d:1.05s">Brand &amp; content</span>
+          <span class="hero-chip hero-chip--4" style="--d:1.2s">Care after launch</span>
+        </div>
+      </div>
+
+      <div class="container hero-foot rise" style="--d:600ms">
+        <a class="scroll-cue" href="#work"><span class="scroll-line" aria-hidden="true"></span>Scroll to explore</a>
+        <p class="hero-note">Concept-led. Detail-driven. Built to last.</p>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Web design</span><svg><use href="#swan-mark"/></svg>
+            <span>Web development</span><svg><use href="#swan-mark"/></svg>
+            <span>Content &amp; structure</span><svg><use href="#swan-mark"/></svg>
+            <span>Launch &amp; care</span><svg><use href="#swan-mark"/></svg>
+          </div>
+          <div class="ticker-group">
+            <span>Web design</span><svg><use href="#swan-mark"/></svg>
+            <span>Web development</span><svg><use href="#swan-mark"/></svg>
+            <span>Content &amp; structure</span><svg><use href="#swan-mark"/></svg>
+            <span>Launch &amp; care</span><svg><use href="#swan-mark"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts at a glance (count-up) -->
+    <section class="facts-band" aria-label="MerenSwan at a glance">
+      <div class="container">
+        <dl class="facts">
+          <div class="fact"><dt>Concept studies in this site</dt><dd><span data-count="4" data-pad="2">04</span></dd></div>
+          <div class="fact"><dt>Core services under one roof</dt><dd><span data-count="4" data-pad="2">04</span></dd></div>
+          <div class="fact"><dt>Calm steps from brief to launch</dt><dd><span data-count="5" data-pad="2">05</span></dd></div>
+          <div class="fact"><dt>Swan guide, start to finish</dt><dd><span data-count="1" data-pad="2">01</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-num">01</span>Selected work</p>
+          <h2 class="section-title" id="work-title" data-split>Concept studies,<br>made to show how we think.</h2>
+          <p class="section-lead">These are self-initiated concepts, not client projects. Each one explores a different corner of the web. Open any card to see the thinking behind it.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="pstack">
+          <article class="pcard" style="--i:0" data-card>
+            <button class="work-btn" type="button" aria-haspopup="dialog" data-project="alder">
+              <span class="pcard-inner">
+                <span class="pcard-info">
+                  <span class="pcard-meta"><span class="pcard-index">01 / 04</span><span>Hospitality · Concept</span></span>
+                  <span class="pcard-title">Alder &amp; Tide</span>
+                  <span class="pcard-scope">Boutique coastal inn</span>
+                  <span class="pcard-summary">Big skies, quiet type and a booking path that never gets in the way. A slow, atmospheric concept for a small inn by the sea.</span>
+                  <span class="pcard-tags"><span>Story</span><span>Booking flow</span><span>Art direction</span></span>
+                  <span class="work-cta">View concept <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </span>
+                <span class="pcard-media">
+                  <span class="pcard-stage" data-tilt><span class="mock mock--alder" aria-hidden="true">
+                    <span class="mock-top"><i></i><i></i><i></i><span class="mock-url"></span></span>
+                    <span class="mock-screen"><span class="mock-orb"></span><span class="mock-copy"><b></b><i></i><i></i></span></span>
+                  </span></span>
+                </span>
+              </span>
+            </button>
+            <span class="pcard-sticker" aria-hidden="true">
+              <span class="sticker-tag">Hospitality</span>
+              <span class="sticker-face"><svg><use href="#swan-mark"/></svg></span>
+            </span>
+          </article>
+
+          <article class="pcard" style="--i:1" data-card>
+            <button class="work-btn" type="button" aria-haspopup="dialog" data-project="marigold">
+              <span class="pcard-inner">
+                <span class="pcard-info">
+                  <span class="pcard-meta"><span class="pcard-index">02 / 04</span><span>Homeware · Concept</span></span>
+                  <span class="pcard-title">Marigold Supply</span>
+                  <span class="pcard-scope">Everyday homeware shop</span>
+                  <span class="pcard-summary">A warm storefront with calm product grids and a short, friendly story. Simple shop-by-room paths help browsers become buyers without noise.</span>
+                  <span class="pcard-tags"><span>Shop grid</span><span>Copy</span><span>Soft blue palette</span></span>
+                  <span class="work-cta">View concept <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </span>
+                <span class="pcard-media">
+                  <span class="pcard-stage" data-tilt><span class="mock mock--marigold" aria-hidden="true">
+                    <span class="mock-top"><i></i><i></i><i></i><span class="mock-url"></span></span>
+                    <span class="mock-screen"><span class="mock-orb"></span><span class="mock-copy"><b></b><i></i><i></i></span></span>
+                  </span></span>
+                </span>
+              </span>
+            </button>
+            <span class="pcard-sticker" aria-hidden="true">
+              <span class="sticker-tag">Homeware</span>
+              <span class="sticker-face"><svg><use href="#swan-mark"/></svg></span>
+            </span>
+          </article>
+
+          <article class="pcard" style="--i:2" data-card>
+            <button class="work-btn" type="button" aria-haspopup="dialog" data-project="northline">
+              <span class="pcard-inner">
+                <span class="pcard-info">
+                  <span class="pcard-meta"><span class="pcard-index">03 / 04</span><span>Coffee · Concept</span></span>
+                  <span class="pcard-title">Northline Coffee</span>
+                  <span class="pcard-scope">Specialty coffee roastery</span>
+                  <span class="pcard-summary">Bold labels meet a clear sign-up flow. A first-time visitor can pick a roast and start a plan in under a minute.</span>
+                  <span class="pcard-tags"><span>Subscription</span><span>Tasting notes</span><span>Cool palette</span></span>
+                  <span class="work-cta">View concept <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </span>
+                <span class="pcard-media">
+                  <span class="pcard-stage" data-tilt><span class="mock mock--northline" aria-hidden="true">
+                    <span class="mock-top"><i></i><i></i><i></i><span class="mock-url"></span></span>
+                    <span class="mock-screen"><span class="mock-orb"></span><span class="mock-copy"><b></b><i></i><i></i></span></span>
+                  </span></span>
+                </span>
+              </span>
+            </button>
+            <span class="pcard-sticker" aria-hidden="true">
+              <span class="sticker-tag">Coffee</span>
+              <span class="sticker-face"><svg><use href="#swan-mark"/></svg></span>
+            </span>
+          </article>
+
+          <article class="pcard" style="--i:3" data-card>
+            <button class="work-btn" type="button" aria-haspopup="dialog" data-project="loam">
+              <span class="pcard-inner">
+                <span class="pcard-info">
+                  <span class="pcard-meta"><span class="pcard-index">04 / 04</span><span>Landscape · Concept</span></span>
+                  <span class="pcard-title">Loam</span>
+                  <span class="pcard-scope">Landscape architecture studio</span>
+                  <span class="pcard-summary">Drawings, plans and field notes arranged like a site visit. A quiet editorial grid lets each project read as a story about a place.</span>
+                  <span class="pcard-tags"><span>Editorial grid</span><span>Plans</span><span>Mist palette</span></span>
+                  <span class="work-cta">View concept <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </span>
+                <span class="pcard-media">
+                  <span class="pcard-stage" data-tilt><span class="mock mock--loam" aria-hidden="true">
+                    <span class="mock-top"><i></i><i></i><i></i><span class="mock-url"></span></span>
+                    <span class="mock-screen"><span class="mock-orb"></span><span class="mock-copy"><b></b><i></i><i></i></span></span>
+                  </span></span>
+                </span>
+              </span>
+            </button>
+            <span class="pcard-sticker" aria-hidden="true">
+              <span class="sticker-tag">Landscape</span>
+              <span class="sticker-face"><svg><use href="#swan-mark"/></svg></span>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-num">02</span>Services</p>
+          <h2 class="section-title" id="services-title" data-split>Everything a website needs, under one roof.</h2>
+          <p class="section-lead">From the first sketch to the quiet months after launch, we cover the whole path. Pick a service and the swan will show you around.</p>
+        </div>
+
+        <div class="svc-layout">
+          <ol class="svc-list" data-svc-list>
+            <li class="svc-item is-active">
+              <span class="svc-item-bar" aria-hidden="true"></span>
+              <button class="svc-item-head" type="button" aria-expanded="true" aria-controls="svc-body-0" id="svc-head-0">
+                <span class="svc-num">01</span>
+                <span class="svc-title">Website design</span>
+                <span class="svc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc-body" id="svc-body-0" role="region" aria-labelledby="svc-head-0">
+                <div class="svc-body-inner">
+                  <p>Strategy, structure, wireframes and polished interfaces. Every page gets a clear job, and every screen earns its place.</p>
+                </div>
+              </div>
+            </li>
+            <li class="svc-item">
+              <span class="svc-item-bar" aria-hidden="true"></span>
+              <button class="svc-item-head" type="button" aria-expanded="false" aria-controls="svc-body-1" id="svc-head-1">
+                <span class="svc-num">02</span>
+                <span class="svc-title">Web development</span>
+                <span class="svc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc-body" id="svc-body-1" role="region" aria-labelledby="svc-head-1">
+                <div class="svc-body-inner">
+                  <p>Fast, accessible, responsive builds with clean code. Semantic markup, smooth motion and pages that hold up on any device.</p>
+                </div>
+              </div>
+            </li>
+            <li class="svc-item">
+              <span class="svc-item-bar" aria-hidden="true"></span>
+              <button class="svc-item-head" type="button" aria-expanded="false" aria-controls="svc-body-2" id="svc-head-2">
+                <span class="svc-num">03</span>
+                <span class="svc-title">Brand &amp; content</span>
+                <span class="svc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc-body" id="svc-body-2" role="region" aria-labelledby="svc-head-2">
+                <div class="svc-body-inner">
+                  <p>A clear voice, sharp layouts and the words that carry them. We help you decide what to say, then design how it looks.</p>
+                </div>
+              </div>
+            </li>
+            <li class="svc-item">
+              <span class="svc-item-bar" aria-hidden="true"></span>
+              <button class="svc-item-head" type="button" aria-expanded="false" aria-controls="svc-body-3" id="svc-head-3">
+                <span class="svc-num">04</span>
+                <span class="svc-title">Care after launch</span>
+                <span class="svc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc-body" id="svc-body-3" role="region" aria-labelledby="svc-head-3">
+                <div class="svc-body-inner">
+                  <p>Launch is a beginning, not a finish line. We check, measure, tidy and improve as your business and its visitors change.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="svc-sticky" data-reveal style="--d:120ms">
+            <div class="svc-scene" data-svc-scene aria-hidden="true">
+              <span class="svc-bubble" data-svc-bubble><i></i><span data-svc-bubble-text>Let us shape the pages.</span></span>
+
+              <div class="svc-board">
+                <!-- Art 0: Website design -->
+                <svg class="svc-art is-active" data-svc-art viewBox="0 0 460 300" fill="none" aria-hidden="true">
+                  <rect x="42" y="30" width="376" height="212" rx="14" fill="#ffffff" stroke="rgba(31,45,58,.3)" stroke-width="2"/>
+                  <path class="draw" style="--n:0" pathLength="1" d="M42 62h376" stroke="#1f2d3a" stroke-opacity=".26" stroke-width="2"/>
+                  <circle cx="60" cy="46" r="4" fill="#56a8e0"/>
+                  <circle cx="74" cy="46" r="4" fill="#1f2d3a" fill-opacity=".22"/>
+                  <circle cx="88" cy="46" r="4" fill="#1f2d3a" fill-opacity=".22"/>
+                  <path class="draw" style="--n:1" pathLength="1" d="M66 88h128" stroke="#1f2d3a" stroke-width="11" stroke-linecap="round"/>
+                  <path class="draw" style="--n:2" pathLength="1" d="M66 110h96" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:3" pathLength="1" d="M66 127h68" stroke="#1f2d3a" stroke-opacity=".34" stroke-width="8" stroke-linecap="round"/>
+                  <rect x="66" y="146" width="72" height="22" rx="11" fill="#56a8e0"/>
+                  <rect x="238" y="82" width="156" height="104" rx="12" fill="#dcecf8"/>
+                  <circle cx="316" cy="118" r="22" fill="#ffffff" opacity=".9"/>
+                  <path d="M238 164c24-26 50-28 76-6s50 20 80-6v34H238z" fill="#4a93c7"/>
+                  <rect class="draw" style="--n:4" pathLength="1" x="66" y="184" width="92" height="38" rx="9" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="2"/>
+                  <rect class="draw" style="--n:5" pathLength="1" x="174" y="184" width="92" height="38" rx="9" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="2"/>
+                  <rect class="draw" style="--n:6" pathLength="1" x="282" y="184" width="92" height="38" rx="9" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="2"/>
+                  <path class="draw" style="--n:7" pathLength="1" d="M82 199h42M82 209h26M190 199h42M190 209h26M298 199h42M298 209h26" stroke="#1f2d3a" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="168" y="179" width="104" height="48" rx="12" stroke="#56a8e0" stroke-width="2" stroke-dasharray="5 5"/>
+                  <path d="m274 206 20 7-8 4-4 9z" fill="#56a8e0"/>
+                </svg>
+
+                <!-- Art 1: Web development -->
+                <svg class="svc-art" data-svc-art viewBox="0 0 460 300" fill="none" aria-hidden="true">
+                  <rect x="42" y="30" width="376" height="212" rx="14" fill="#eef6fc" stroke="rgba(31,45,58,.24)" stroke-width="2"/>
+                  <path class="draw" style="--n:0" pathLength="1" d="M42 62h376" stroke="rgba(31,45,58,.2)" stroke-width="2"/>
+                  <circle cx="60" cy="46" r="4" fill="#2f86c4"/>
+                  <circle cx="74" cy="46" r="4" fill="#1f2d3a" fill-opacity=".22"/>
+                  <circle cx="88" cy="46" r="4" fill="#1f2d3a" fill-opacity=".22"/>
+                  <path class="draw" style="--n:1" pathLength="1" d="M70 84h58" stroke="#2f86c4" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:2" pathLength="1" d="M144 84h84" stroke="#1f2d3a" stroke-opacity=".72" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:3" pathLength="1" d="M88 106h48" stroke="#5aa9dd" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:4" pathLength="1" d="M152 106h92" stroke="#1f2d3a" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:5" pathLength="1" d="M88 128h72" stroke="#2f86c4" stroke-opacity=".9" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:6" pathLength="1" d="M176 128h52" stroke="#7f9bb0" stroke-opacity=".9" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:7" pathLength="1" d="M88 150h40" stroke="#5aa9dd" stroke-opacity=".9" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:8" pathLength="1" d="M144 150h104" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/>
+                  <path class="draw" style="--n:9" pathLength="1" d="M70 172h66" stroke="#2f86c4" stroke-opacity=".85" stroke-width="8" stroke-linecap="round"/>
+                  <rect class="caret" x="146" y="164" width="3" height="17" rx="1.5" fill="#2f86c4"/>
+                  <rect x="300" y="176" width="98" height="44" rx="11" fill="#ffffff" stroke="rgba(47,134,196,.5)" stroke-width="1.5"/>
+                  <circle class="draw" style="--n:10" pathLength="1" cx="322" cy="198" r="9" stroke="#2f86c4" stroke-width="2"/>
+                  <path class="draw" style="--n:11" pathLength="1" d="m318 198 3 3 5-6" stroke="#2f86c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M340 192h44M340 204h28" stroke="#1f2d3a" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Art 2: Brand & content -->
+                <svg class="svc-art" data-svc-art viewBox="0 0 460 300" fill="none" aria-hidden="true">
+                  <path class="draw" style="--n:0" pathLength="1" d="M72 46h216a16 16 0 0 1 16 16v34a16 16 0 0 1-16 16h-132l-26 20V112H72a16 16 0 0 1-16-16V62a16 16 0 0 1 16-16z" fill="#ffffff" stroke="#1f2d3a" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/>
+                  <path class="draw" style="--n:1" pathLength="1" d="M78 72h124" stroke="#1f2d3a" stroke-width="9" stroke-linecap="round"/>
+                  <path class="draw" style="--n:2" pathLength="1" d="M78 92h82" stroke="#1f2d3a" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+                  <path class="draw" style="--n:3" pathLength="1" d="M198 150h174a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-40v20l-26-20h-108a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#56a8e0" stroke="#56a8e0" stroke-width="2" stroke-linejoin="round"/>
+                  <path class="draw" style="--n:4" pathLength="1" d="M216 170h112" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                  <path class="draw" style="--n:5" pathLength="1" d="M216 188h70" stroke="#ffffff" stroke-opacity=".65" stroke-width="7" stroke-linecap="round"/>
+                  <circle cx="88" cy="234" r="14" fill="#4a93c7"/>
+                  <circle cx="128" cy="234" r="14" fill="#56a8e0"/>
+                  <circle cx="168" cy="234" r="14" fill="#bfdcf0" stroke="#1f2d3a" stroke-opacity=".25" stroke-width="1.5"/>
+                  <path class="draw" style="--n:6" pathLength="1" d="M214 234c14-18 28-18 42 0s28 18 42 0 28-18 42 0" stroke="#1f2d3a" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Art 3: Care after launch -->
+                <svg class="svc-art" data-svc-art viewBox="0 0 460 300" fill="none" aria-hidden="true">
+                  <rect x="42" y="30" width="376" height="212" rx="14" fill="#ffffff" stroke="rgba(31,45,58,.3)" stroke-width="2"/>
+                  <path class="draw" style="--n:0" pathLength="1" d="M64 62h96" stroke="#1f2d3a" stroke-width="9" stroke-linecap="round"/>
+                  <path class="draw" style="--n:1" pathLength="1" d="M64 80h56" stroke="#1f2d3a" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M66 202 C 96 194, 108 172, 134 176 S 172 128, 196 140 S 226 96, 252 106 L252 202 Z" fill="#56a8e0" fill-opacity=".12"/>
+                  <path class="draw" style="--n:2" pathLength="1" d="M66 202 C 96 194, 108 172, 134 176 S 172 128, 196 140 S 226 96, 252 106" stroke="#56a8e0" stroke-width="3" stroke-linecap="round"/>
+                  <path class="draw" style="--n:3" pathLength="1" d="M64 216h192" stroke="#1f2d3a" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="134" cy="176" r="4" fill="#56a8e0"/>
+                  <circle cx="196" cy="140" r="4" fill="#56a8e0"/>
+                  <circle class="pulse-ring" cx="252" cy="106" r="5" stroke="#56a8e0" stroke-width="2"/>
+                  <circle cx="252" cy="106" r="5" fill="#56a8e0"/>
+                  <circle cx="352" cy="126" r="38" stroke="rgba(31,45,58,.12)" stroke-width="8"/>
+                  <circle class="gauge" style="--n:4" pathLength="1" cx="352" cy="126" r="38" stroke="#4a93c7" stroke-width="8" stroke-linecap="round" transform="rotate(-90 352 126)"/>
+                  <path class="draw" style="--n:5" pathLength="1" d="m341 126 8 8 15-17" stroke="#1f2d3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="draw" style="--n:6" pathLength="1" d="M314 200h38M314 212h78M314 224h58" stroke="#1f2d3a" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+
+                <span class="svc-label"><i></i><span data-svc-label>Website design</span></span>
+              </div>
+
+              <span class="svc-peek" data-svc-peek><img src="assets/swan.png" width="489" height="600" alt=""></span>
+              <span class="svc-chip svc-chip--1" style="--d:0s"><span>Strategy</span></span>
+              <span class="svc-chip svc-chip--2" style="--d:.25s"><span>Wireframes</span></span>
+              <span class="svc-chip svc-chip--3" style="--d:.5s"><span>Design system</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-foot" data-reveal>
+          <p>Not sure what you need? That is normal. Tell us the goal and we will help shape the scope.</p>
+          <a class="link-arrow" href="#contact">Tell us what you need <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave divider into the dark approach -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave wave--back" viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/></svg>
+      <svg class="wave wave--front" viewBox="0 0 2880 60" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/>
+        <path class="wave-crest" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36"/>
+      </svg>
+    </div>
+
+    <!-- Approach -->
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="process-pin">
+        <div class="process-sticky">
+          <div class="container process-head">
+            <div class="process-intro" data-reveal>
+              <p class="eyebrow"><span class="eyebrow-num">03</span>Approach</p>
+              <h2 class="section-title" id="approach-title" data-split>Five calm steps from idea to launch.</h2>
+              <p class="section-lead">Our process is steady on the surface and structured underneath. Follow the swan along the water as each step comes into focus.</p>
+            </div>
+            <p class="process-note" data-reveal style="--d:120ms">A calm path, one clear step at a time. Scroll to move the swan across the lake.</p>
+          </div>
+
+          <div class="process-viewport" data-process-viewport>
+            <ol class="process-track" data-process-track>
+              <li class="process-card" data-step data-label="Listen">
+                <div class="process-top">
+                  <span class="process-num">01</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-chat"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">Start here</span>
+                  <h3>Listen</h3>
+                  <p>We start with a conversation about your goals, your customers and your constraints. We ask questions, and we listen more than we talk.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Map">
+                <div class="process-top">
+                  <span class="process-num">02</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-map"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">The plan</span>
+                  <h3>Map</h3>
+                  <p>We shape the scope, the structure and the sitemap. You get a clear plan before any pixels move, so there are no surprises later.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Design">
+                <div class="process-top">
+                  <span class="process-num">03</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-pen"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">The look</span>
+                  <h3>Design</h3>
+                  <p>We design the key pages first, then review them with you. Feedback is easy at this stage, so we refine until the direction feels right.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Build">
+                <div class="process-top">
+                  <span class="process-num">04</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-code"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">The build</span>
+                  <h3>Build</h3>
+                  <p>We turn the design into clean, semantic code. You get a live link to follow along, so progress is visible from the first week.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Launch &amp; tune">
+                <div class="process-top">
+                  <span class="process-num">05</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-launch"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">The handover</span>
+                  <h3>Launch &amp; tune</h3>
+                  <p>We test on real devices, check speed and accessibility, then help you ship. After launch we stay close and tune what matters.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="process-foot">
+            <div class="process-lane" aria-hidden="true">
+              <div class="lane-water">
+                <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+                  <path class="lane-band" d="M0 44 C 100 26 200 62 300 46 C 400 30 500 62 600 46 C 700 30 800 62 900 46 C 1000 30 1100 60 1200 44 L1200 90 L0 90Z"/>
+                  <path class="lane-line" vector-effect="non-scaling-stroke" d="M0 44 C 100 26 200 62 300 46 C 400 30 500 62 600 46 C 700 30 800 62 900 46 C 1000 30 1100 60 1200 44"/>
+                </svg>
+              </div>
+              <div class="lane-track">
+                <span class="lane-buoy" style="--p:0">01</span>
+                <span class="lane-buoy" style="--p:.25">02</span>
+                <span class="lane-buoy" style="--p:.5">03</span>
+                <span class="lane-buoy" style="--p:.75">04</span>
+                <span class="lane-buoy" style="--p:1">05</span>
+                <span class="lane-swimmer" data-swimmer>
+                  <span class="lane-bubble"><i data-lane-num>01</i><span data-lane-text>Listen</span></span>
+                  <span class="lane-wake"><i></i><i></i><i></i></span>
+                  <span class="lane-swan"><img src="assets/swan.png" width="489" height="600" alt="" data-blink="assets/swan-blink.png"></span>
+                </span>
+              </div>
+            </div>
+            <div class="process-progress" aria-hidden="true"><span data-process-progress></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow" data-reveal><span class="eyebrow-num">04</span>Studio note</p>
+        <p class="about-statement" data-statement>MerenSwan is a design and development studio for businesses that want a website they are proud to send people to.</p>
+
+        <div class="about-grid">
+          <div class="about-intro" data-reveal>
+            <h2 class="section-title" id="about-title" data-split>A small studio with a long view.</h2>
+            <div class="studio-card">
+              <span class="studio-badge" aria-hidden="true"><svg><use href="#swan-mark"/></svg></span>
+              <p>Calm on the surface.<br>Diligent underneath.</p>
+            </div>
+          </div>
+          <div class="about-body" data-reveal style="--d:100ms">
+            <p>We named the studio after the swan: calm above the water, working hard beneath it. That is how we like to work too — an easy, clear process on the surface, and careful thinking underneath.</p>
+            <p>You talk directly to the people doing the work. We keep the scope honest, explain trade-offs in plain language, and build things that are easy to look after once we hand them over.</p>
+            <ul class="values">
+              <li><strong>Direct contact</strong><span>You work with the people who design and build your site, from first call to launch.</span></li>
+              <li><strong>Plain words</strong><span>Clear updates, honest timelines and no jargon. You always know where the project stands.</span></li>
+              <li><strong>Built to hand over</strong><span>Clean code and a tidy structure, so your team can carry on without us in the room.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-num">05</span>Contact</p>
+          <h2 class="section-title" id="contact-title" data-split>Tell us about your project.</h2>
+          <p class="section-lead">Share a few details below. We will read them, ask good questions and come back with a clear next step.</p>
+          <ol class="next-steps">
+            <li><span>We read your note and reply with a few questions.</span></li>
+            <li><span>A short call to talk through goals and scope.</span></li>
+            <li><span>A clear proposal with a timeline and a cost.</span></li>
+          </ol>
+        </div>
+
+        <div class="form-card" data-reveal style="--d:100ms">
+          <div class="form-peek" aria-hidden="true">
+            <span class="peek-bubble" data-peek-bubble>Say hello.</span>
+            <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="489" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
+            <span class="peek-confetti">
+              <i style="--x:-58px;--y:-44px;--r:-46deg;--c:#56a8e0"></i>
+              <i style="--x:52px;--y:-52px;--r:38deg;--c:#4a93c7"></i>
+              <i style="--x:-34px;--y:-70px;--r:-22deg;--c:#7fbde9"></i>
+              <i style="--x:30px;--y:-78px;--r:28deg;--c:#56a8e0"></i>
+              <i style="--x:-72px;--y:-18px;--r:-64deg;--c:#4a93c7"></i>
+              <i style="--x:70px;--y:-22px;--r:54deg;--c:#7fbde9"></i>
+              <i style="--x:-8px;--y:-90px;--r:12deg;--c:#bcdcf3"></i>
+              <i style="--x:12px;--y:-64px;--r:-30deg;--c:#4a93c7"></i>
+            </span>
+          </div>
+
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Priya Shah" aria-describedby="err-name">
+                <p class="field-error" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="err-email">
+                <p class="field-error" id="err-email"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-need">What do you need?</label>
+                <div class="select-wrap">
+                  <select id="f-need" name="need" required aria-describedby="err-need">
+                    <option value="">Choose one</option>
+                    <option>New website</option>
+                    <option>Redesign of an existing site</option>
+                    <option>Development from a design</option>
+                    <option>Help after launch</option>
+                    <option>Not sure yet</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+                </div>
+                <p class="field-error" id="err-need"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-about">About your project</label>
+                <textarea id="f-about" name="about" rows="5" required minlength="20" placeholder="What are you building, and what should it do for your business?" aria-describedby="hint-about err-about"></textarea>
+                <p class="field-hint" id="hint-about">A few sentences are enough. 20 characters or more.</p>
+                <p class="field-error" id="err-about"></p>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--primary" type="submit" data-magnetic>Send inquiry <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+              <p class="form-note">This form is a front-end preview. It does not send your message to a server yet.</p>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <svg class="success-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+            <h3 id="success-title" tabindex="-1">Thank you.</h3>
+            <p id="success-text">Your inquiry is ready. This page is a front-end preview, so nothing was sent to a server or to MerenSwan yet. Copy the summary below and keep it for when a contact channel is connected.</p>
+            <h4>Your inquiry</h4>
+            <pre class="success-summary" id="success-summary" tabindex="0"></pre>
+            <div class="success-actions">
+              <button class="btn btn--primary" type="button" id="copy-inquiry">Copy inquiry</button>
+              <button class="btn btn--ghost-dark" type="button" id="edit-inquiry">Edit details</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-divider wave-divider--footer" aria-hidden="true">
+    <svg class="wave wave--back" viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/></svg>
+    <svg class="wave wave--front" viewBox="0 0 2880 60" preserveAspectRatio="none">
+      <path class="wave-fill" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/>
+      <path class="wave-crest" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36"/>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="MerenSwan — back to top">
+          <svg class="brand-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+          <span class="brand-name">Meren<em>Swan</em></span>
+        </a>
+        <p>Web design and development for businesses that want to be taken seriously.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#services">Website design</a></li>
+            <li><a href="#services">Web development</a></li>
+            <li><a href="#services">Brand &amp; content</a></li>
+            <li><a href="#services">Care after launch</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-base">
+      <p>© 2026 MerenSwan. All rights reserved.</p>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+
+    <div class="footer-giant" data-footer-giant>
+      <p class="footer-word" aria-label="MerenSwan">
+        <span class="gl" aria-hidden="true">M</span><span class="gl" aria-hidden="true">e</span><span class="gl" aria-hidden="true">r</span><span class="gl" aria-hidden="true">e</span><span class="gl" aria-hidden="true">n</span><span class="gl gl--accent" aria-hidden="true">S</span><span class="gl gl--accent" aria-hidden="true">w</span><span class="gl gl--accent" aria-hidden="true">a</span><span class="gl gl--accent" aria-hidden="true">n</span>
+      </p>
+      <button class="footer-swan" type="button" data-footer-swan aria-label="Say hello to the swan">
+        <span class="footer-swan-inner">
+          <span class="footer-swan-bubble" data-footer-bubble>Glide back soon!</span>
+          <span class="footer-swan-art"><img src="assets/swan.png" width="489" height="600" alt="" data-blink="assets/swan-blink.png"></span>
+        </span>
+      </button>
+      <svg class="footer-wave" viewBox="0 0 2880 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20 C60 6 120 6 180 20 S300 34 360 20 S480 6 540 20 S660 34 720 20 S840 6 900 20 S1020 34 1080 20 S1200 6 1260 20 S1380 34 1440 20 S1560 6 1620 20 S1740 34 1800 20 S1920 6 1980 20 S2100 34 2160 20 S2280 6 2340 20 S2460 34 2520 20 S2640 6 2700 20 S2820 34 2880 20 L2880 40 L0 40Z"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- Swan guide: always-on 3D companion -->
+  <div class="swan-pal" data-swan-pal>
+    <p class="pal-bubble" data-pal-bubble role="status" aria-live="polite">Hello! I am your guide.</p>
+    <button class="pal-top" type="button" data-pal-top aria-label="Back to top" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+    </button>
+    <button class="pal-swan" type="button" data-swan-pal-btn aria-label="Swan guide. Click to say hello.">
+      <span class="pal-shadow" aria-hidden="true"></span>
+      <svg class="pal-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="pal-ring-track" cx="50" cy="50" r="46"/>
+        <circle class="pal-ring-progress" cx="50" cy="50" r="46" data-pal-progress/>
+      </svg>
+      <span class="pal-stage" data-pal-stage aria-hidden="true">
+        <img class="pal-img" src="assets/swan.png" width="489" height="600" alt="" data-blink="assets/swan-blink.png">
+      </span>
+    </button>
+  </div>
+
+  <!-- Project concept dialog -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">
+        <svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>
+      </button>
+      <p class="dialog-tag" id="dialog-kind">Concept study</p>
+      <h3 id="dialog-title">Project</h3>
+      <p class="dialog-summary" id="dialog-summary"></p>
+      <h4>What we explored</h4>
+      <ul class="dialog-points" id="dialog-points"></ul>
+      <h4>Palette</h4>
+      <ul class="dialog-palette" id="dialog-palette"></ul>
+      <div class="dialog-foot">
+        <p>Self-initiated concept, not a client project.</p>
+        <a class="link-arrow" href="#contact" data-dialog-cta>Start a similar project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

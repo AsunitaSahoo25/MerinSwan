@@ -512,8 +512,8 @@ body.modal-open { overflow: hidden; }
 .hero-swan {
   position: absolute;
   left: 50%;
-  top: 48%;
-  width: 70%;
+  top: 50%;
+  width: 46%;
   height: auto;
   transform: translate(-50%, -50%) translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -9px), 0)
     rotateY(calc(var(--tilt-x, 0) * 15deg)) rotateX(calc(var(--tilt-y, 0) * -10deg));
@@ -1112,7 +1112,7 @@ body.modal-open { overflow: hidden; }
   border: 2px solid #ffffff;
   box-shadow: 0 14px 24px -12px rgba(31, 91, 141, 0.55), 0 0 0 1px rgba(47, 134, 196, 0.3);
 }
-.svc-peek img { position: absolute; left: -15px; top: -12px; width: 124px; height: auto; pointer-events: none; }
+.svc-peek img { position: absolute; left: -2px; top: 2px; width: 124px; height: auto; pointer-events: none; }
 .svc-scene.is-hop .svc-peek { animation: peekHop 0.6s var(--ease); }
 
 .svc-bubble {
@@ -1382,7 +1382,7 @@ body.modal-open { overflow: hidden; }
   top: 10px;
   left: calc(var(--progress, 0) * 100%);
   transform: translate(-50%, 0);
-  width: 66px;
+  width: 50px;
   height: 80px;
   will-change: left;
 }
@@ -1729,10 +1729,10 @@ body.modal-open { overflow: hidden; }
 .peek-clip { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
 .peek-swan {
   position: absolute;
-  right: 4px;
-  bottom: -42px;
+  right: 12px;
+  bottom: -60px;
   display: block;
-  width: 104px;
+  width: 92px;
   filter: drop-shadow(0 10px 12px rgba(31, 91, 141, 0.3));
 }
 .peek-swan img { display: block; width: 100%; height: auto; }
@@ -1916,7 +1916,7 @@ body.modal-open { overflow: hidden; }
   position: absolute;
   left: 50%;
   bottom: 4%;
-  width: 86%;
+  width: 64%;
   height: auto;
   transform: translateX(-50%);
   filter: drop-shadow(0 10px 10px rgba(31, 91, 141, 0.3));

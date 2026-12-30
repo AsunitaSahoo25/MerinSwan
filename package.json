@@ -1,8 +1,8 @@
 {
-  "name": "merenswan",
+  "name": "mirenswan",
   "version": "1.0.0",
   "private": true,
-  "description": "MerenSwan — website design and development studio.",
+  "description": "MirenSwan — website design and development studio.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",

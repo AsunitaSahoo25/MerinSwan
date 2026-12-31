@@ -1547,17 +1547,9 @@
         (typeof metaBase === "string" && metaBase.trim());
       if (configured) {
         const base = configured.replace(/\/+$/, "");
-        return base.endsWith("/api/inquiries") ? base : `${base}/api/inquiries`;
+        return /\/api\/inquir(?:y|ies)$/.test(base) ? base : `${base}/api/inquiry`;
       }
-      if (window.location.protocol === "file:") {
-        return "http://localhost:5001/api/inquiries";
-      }
-      if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-        if (window.location.port !== "5001") {
-          return `${window.location.protocol}//${window.location.hostname}:5001/api/inquiries`;
-        }
-      }
-      return "/api/inquiries";
+      return "/api/inquiry";
     }
 
     Object.entries(fields).forEach(([key, entry]) => {

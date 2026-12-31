@@ -73,6 +73,7 @@ app.get("/api/health", (_req, res) => {
   res.status(200).json({ status: "ok", service: "MirenSwan API" });
 });
 
+app.use("/api/inquiry", inquiryRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 
 app.use((_req, res) => {

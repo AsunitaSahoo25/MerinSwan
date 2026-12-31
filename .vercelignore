@@ -1,5 +1,6 @@
 backend/
 data/
 server.mjs
+package.json
 .git/
 .DS_Store

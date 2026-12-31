@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIRENSWAN | Digital Engineering, Web Development &amp; Software Solutions</title>
+  <meta name="description" content="MIRENSWAN designs and builds premium websites, custom software, web applications and intelligent digital solutions for growing businesses.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e7eff8">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-on');}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared icons -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="arrow-right" viewBox="0 0 16 16">
+      <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow-ne" viewBox="0 0 16 16">
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="chevron-down" viewBox="0 0 16 16">
+      <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="close-icon" viewBox="0 0 16 16">
+      <path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="plus-icon" viewBox="0 0 16 16">
+      <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="quote-icon" viewBox="0 0 24 24">
+      <path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v7c0 2.8-1.6 4.8-4.5 5.5M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v7c0 2.8-1.6 4.8-4.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <polygon points="15.8,8.2 13.8,13.8 8.2,15.8 10.2,10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-precision" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24">
+      <path d="M12 3 3 8l9 5 9-5-9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-orbit" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="18.6" cy="7.4" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5.5c0 4.6 3 8.4 7 9.5 4-1.1 7-4.9 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24">
+      <path d="M4.5 5.5h15v10h-7.5L7 19v-3.5H4.5z M8.5 9.5h7 M8.5 12.2h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-map" viewBox="0 0 24 24">
+      <path d="M4 6.8 9.2 4.8l5.6 2 5.2-2v12.4l-5.2 2-5.6-2L4 17.2z M9.2 4.8v12.4 M14.8 6.8v12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-pen" viewBox="0 0 24 24">
+      <path d="m5 19 1-4.2L16.2 4.6l3.2 3.2L9.2 18z M14.4 6.4l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24">
+      <path d="m8.4 7.4-4.6 4.6 4.6 4.6 M15.6 7.4l4.6 4.6-4.6 4.6 M13.4 5.2l-2.8 13.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-launch" viewBox="0 0 24 24">
+      <path d="M20 4.5 3.8 10.8l6 2.4 2.3 6.2z M9.8 13.2 20 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <span class="nav-progress" data-nav-progress aria-hidden="true"></span>
+    <nav class="nav" aria-label="Primary">
+      <a class="brand brand--header" href="#top" aria-label="MIRENSWAN — back to top">
+        <img class="brand-mark" src="assets/logo.png" width="909" height="692" alt="">
+        <span class="brand-word" aria-hidden="true"><span class="brand-word-strong">Miren</span><span class="brand-word-light">Swan</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#hero">Home</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#work">Our Work</a>
+        <a class="nav-link" href="#approach">About</a>
+        <a class="nav-link" href="#insights">Insights</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#contact">Let’s Talk <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="nav-menu" id="nav-menu" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="nav-menu-bar">
+      <a class="brand brand--header" href="#top" aria-label="MIRENSWAN — back to top">
+        <img class="brand-mark" src="assets/logo.png" width="909" height="692" alt="">
+        <span class="brand-word" aria-hidden="true"><span class="brand-word-strong">Miren</span><span class="brand-word-light">Swan</span></span>
+      </a>
+      <button class="nav-close" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+    </div>
+    <div class="nav-menu-body">
+      <ul class="nav-menu-list">
+        <li><a class="nav-menu-link" href="#hero"><span class="nav-menu-num" aria-hidden="true">01</span><span class="nav-menu-label">Home</span></a></li>
+        <li><a class="nav-menu-link" href="#services"><span class="nav-menu-num" aria-hidden="true">02</span><span class="nav-menu-label">Services</span></a></li>
+        <li><a class="nav-menu-link" href="#work"><span class="nav-menu-num" aria-hidden="true">03</span><span class="nav-menu-label">Our Work</span></a></li>
+        <li><a class="nav-menu-link" href="#approach"><span class="nav-menu-num" aria-hidden="true">04</span><span class="nav-menu-label">About</span></a></li>
+        <li><a class="nav-menu-link" href="#insights"><span class="nav-menu-num" aria-hidden="true">05</span><span class="nav-menu-label">Insights</span></a></li>
+      </ul>
+      <div class="nav-menu-foot">
+        <a class="nav-menu-cta" href="#contact"><span>Let’s Talk</span><span class="nav-menu-cta-meta">Start a conversation <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span></a>
+        <p class="nav-menu-tagline">Where Ideas Take Digital Form.</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow rise" style="--d:0ms"><span class="eyebrow-dot" aria-hidden="true"></span>Beautifully designed. Intelligently engineered.</p>
+          <h1 class="hero-title" id="hero-title" data-split>
+            <span class="line">Where Ideas Take</span>
+            <span class="line"><em class="hero-accent">Digital Form.<svg class="title-squiggle" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 10 C 78 2, 150 14, 222 7 C 270 3, 318 8, 354 5"/></svg></em></span>
+          </h1>
+          <p class="hero-lead rise" style="--d:380ms">We create websites, software and digital experiences that bring ambitious ideas to life.</p>
+          <div class="hero-actions rise" style="--d:470ms">
+            <a class="btn btn--primary" href="#contact" data-magnetic>Start a Project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a class="btn btn--ghost" href="#work" data-magnetic>Explore Our Work</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <span class="hero-stage">
+            <span class="hero-moon" aria-hidden="true"></span>
+            <span class="hero-ripple" aria-hidden="true"><i></i><i></i><i></i></span>
+            <button class="hero-swan-btn" type="button" data-hero-swan-btn aria-label="Click Mira the swan to change her expression and thought bubble">
+              <img class="hero-swan" src="assets/swan.png" width="368" height="600" alt="Mira the swan" data-hero-swan-img>
+            </button>
+          </span>
+
+          <button class="swan-bubble" type="button" data-swan-bubble aria-live="polite" aria-label="Next swan thought">
+            <span class="bubble-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bubble-text">A beautiful idea deserves a little magic.</span>
+          </button>
+          <span class="hero-chip hero-chip--1" aria-hidden="true" style="--d:.75s">Thoughtful by nature</span>
+          <span class="hero-chip hero-chip--2" aria-hidden="true" style="--d:.9s">Grace in form</span>
+          <span class="hero-chip hero-chip--3" aria-hidden="true" style="--d:1.05s">Rigour in function</span>
+          <span class="hero-chip hero-chip--4" aria-hidden="true" style="--d:1.2s">A little wonder. A lot of purpose.</span>
+        </div>
+      </div>
+
+      <div class="container hero-foot rise" style="--d:600ms">
+        <a class="scroll-cue" href="#approach"><span class="scroll-line" aria-hidden="true"></span>Follow the flow</a>
+        <p class="hero-note">Design × Technology × A little wonder</p>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>WEBSITE DESIGN</span>
+            <span>CUSTOM SOFTWARE</span>
+            <span>WEB APPLICATIONS</span>
+            <span>UI/UX DESIGN</span>
+            <span>AI &amp; AUTOMATION</span>
+            <span>MOBILE APPS</span>
+          </div>
+          <div class="ticker-group">
+            <span>WEBSITE DESIGN</span>
+            <span>CUSTOM SOFTWARE</span>
+            <span>WEB APPLICATIONS</span>
+            <span>UI/UX DESIGN</span>
+            <span>AI &amp; AUTOMATION</span>
+            <span>MOBILE APPS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Brand Intro (The MirenSwan Approach) -->
+    <section class="section brand-intro" id="approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="brand-intro-inner" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The <span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span> Approach</p>
+          <h2 class="brand-intro-title" id="approach-heading" data-split>
+            Technology should do more than work.
+            <em class="accent-line">It should move businesses forward.</em>
+          </h2>
+          <p class="brand-intro-lead">
+            We bring design thinking and engineering together to create digital solutions that are purposeful, reliable and ready for what’s next. From your first digital idea to your next stage of growth, we help transform possibilities into practical technology.
+          </p>
+          <div class="brand-intro-links">
+            <a class="link-arrow" href="#process">Discover our approach <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a class="link-arrow" href="#services">Explore our services <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <ul class="creed-grid" data-reveal style="--d:120ms">
+          <li class="creed-pill"><span class="creed-num" aria-hidden="true">01</span>Grace in form</li>
+          <li class="creed-pill"><span class="creed-num" aria-hidden="true">02</span>Rigour in function</li>
+          <li class="creed-pill"><span class="creed-num" aria-hidden="true">03</span>Ready for what’s next</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Services (What We Do — 6 Connected Disciplines + Sticky Visual Preview) -->
+    <section class="section services-ref" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="ref-head" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>What We Do</p>
+            <h2 class="section-title" id="services-heading" data-split>
+              Everything you need to build your <em class="serif-em">next digital advantage.</em>
+            </h2>
+          </div>
+          <div class="ref-head-side">
+            <p class="section-lead">Six connected disciplines, one accountable team. Open a service to see how it works — then follow the thread from first idea to finished product.</p>
+            <a class="link-arrow ref-head-link" href="#contact">Talk through your project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="service-flow" data-service-flow>
+          <ol class="service-flow-list">
+            <li class="sflow-item is-open" data-sflow-item data-service-index="0" data-service-key="website" data-service-title="Website Design &amp; Development" data-quip="Typing up a fast website..." data-swan="assets/swan-peek.png" data-chips="Next.js|React|TypeScript|CMS">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-0" aria-expanded="true" aria-controls="sflow-panel-0">
+                  <span class="sflow-num" aria-hidden="true">01</span>
+                  <span class="sflow-title">Website Design &amp; Development</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-0" role="region" aria-labelledby="sflow-trigger-0">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">We create distinctive, high-performance websites that communicate your brand, engage your audience and turn visitors into customers.</p>
+                  <ul class="sflow-caps" aria-label="Website Development capabilities">
+                    <li>Custom website design</li>
+                    <li>Responsive development</li>
+                    <li>Corporate websites</li>
+                    <li>Landing pages</li>
+                    <li>E-commerce</li>
+                    <li>CMS integration</li>
+                    <li>Website redesign</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="Website Development">Start a Website Development project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="sflow-item" data-sflow-item data-service-index="1" data-service-key="software" data-service-title="Custom Software Development" data-quip="Servers up. 99.9% uptime." data-swan="assets/swan-peek-wink.png" data-chips="Node.js|Python|PostgreSQL|REST APIs">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-1" aria-expanded="false" aria-controls="sflow-panel-1">
+                  <span class="sflow-num" aria-hidden="true">02</span>
+                  <span class="sflow-title">Custom Software Development</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-1" role="region" aria-labelledby="sflow-trigger-1">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">We build tailored software that simplifies operations, solves complex problems and supports business growth.</p>
+                  <ul class="sflow-caps" aria-label="Custom Software capabilities">
+                    <li>Business software</li>
+                    <li>Internal tools</li>
+                    <li>CRM and ERP systems</li>
+                    <li>Workflow management</li>
+                    <li>Database-driven applications</li>
+                    <li>API integrations</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="Custom Software">Start a Custom Software project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="sflow-item" data-sflow-item data-service-index="2" data-service-key="saas" data-service-title="Web Applications &amp; SaaS" data-quip="Look, engagement is going up!" data-swan="assets/swan-peek-happy.png" data-chips="SaaS|Supabase|Auth|Payments">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-2" aria-expanded="false" aria-controls="sflow-panel-2">
+                  <span class="sflow-num" aria-hidden="true">03</span>
+                  <span class="sflow-title">Web Applications &amp; SaaS</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-2" role="region" aria-labelledby="sflow-trigger-2">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">From early-stage concepts to scalable products, we engineer digital platforms built around real user needs.</p>
+                  <ul class="sflow-caps" aria-label="Web Applications capabilities">
+                    <li>SaaS platforms</li>
+                    <li>MVP development</li>
+                    <li>Customer portals</li>
+                    <li>Admin dashboards</li>
+                    <li>Subscription systems</li>
+                    <li>Authentication</li>
+                    <li>Payment integrations</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="Web Application">Start a Web Application project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="sflow-item" data-sflow-item data-service-index="3" data-service-key="design" data-service-title="UI/UX &amp; Product Design" data-quip="Pixel-perfect, every time." data-swan="assets/swan-peek-curious.png" data-chips="Figma|Prototyping|Wireframes|Design Systems">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-3" aria-expanded="false" aria-controls="sflow-panel-3">
+                  <span class="sflow-num" aria-hidden="true">04</span>
+                  <span class="sflow-title">UI/UX &amp; Product Design</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-3" role="region" aria-labelledby="sflow-trigger-3">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">We transform complex ideas into intuitive, visually refined and user-friendly digital experiences.</p>
+                  <ul class="sflow-caps" aria-label="UI/UX Design capabilities">
+                    <li>UI design</li>
+                    <li>UX design</li>
+                    <li>Wireframing</li>
+                    <li>Prototyping</li>
+                    <li>User journey mapping</li>
+                    <li>Design systems</li>
+                    <li>Dashboard design</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="UI/UX Design">Start a UI/UX Design project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="sflow-item" data-sflow-item data-service-index="4" data-service-key="ai" data-service-title="AI &amp; Business Automation" data-quip="My AI buddy answers tickets." data-swan="assets/swan-peek-wink.png" data-chips="AI APIs|Automation|Assistants|Workflows">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-4" aria-expanded="false" aria-controls="sflow-panel-4">
+                  <span class="sflow-num" aria-hidden="true">05</span>
+                  <span class="sflow-title">AI &amp; Business Automation</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-4" role="region" aria-labelledby="sflow-trigger-4">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">We help businesses work smarter by integrating intelligent technology into everyday operations.</p>
+                  <ul class="sflow-caps" aria-label="AI &amp; Automation capabilities">
+                    <li>AI integrations</li>
+                    <li>Chatbot integrations</li>
+                    <li>Workflow automation</li>
+                    <li>Automated reporting</li>
+                    <li>Intelligent business tools</li>
+                    <li>API-based integrations</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="AI &amp; Automation">Start an AI &amp; Automation project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="sflow-item" data-sflow-item data-service-index="5" data-service-key="mobile" data-service-title="Mobile App Development" data-quip="New notification? Shipped." data-swan="assets/swan-peek-happy.png" data-chips="iOS|Android|Cross-platform|Mobile UX">
+              <h3>
+                <button class="sflow-trigger" type="button" id="sflow-trigger-5" aria-expanded="false" aria-controls="sflow-panel-5">
+                  <span class="sflow-num" aria-hidden="true">06</span>
+                  <span class="sflow-title">Mobile App Development</span>
+                  <span class="sflow-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span>
+                </button>
+              </h3>
+              <div class="sflow-panel" id="sflow-panel-5" role="region" aria-labelledby="sflow-trigger-5">
+                <div class="sflow-panel-inner">
+                  <p class="sflow-summary">We create thoughtful mobile experiences that connect businesses with their customers.</p>
+                  <ul class="sflow-caps" aria-label="Mobile Apps capabilities">
+                    <li>iOS and Android</li>
+                    <li>Cross-platform apps</li>
+                    <li>Mobile UI/UX</li>
+                    <li>Application APIs</li>
+                    <li>Authentication</li>
+                    <li>Third-party integrations</li>
+                  </ul>
+                  <a class="link-arrow sflow-cta" href="#contact" data-prefill-service="Mobile Application">Start a Mobile App project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Sticky Peeking-Swan Whiteboard Preview (video layout) -->
+          <div class="service-flow-preview" aria-hidden="true">
+            <div class="sboard-stage" data-sboard-stage>
+              <!-- Peeking 3D clay swan with feathers resting right over the top border -->
+              <div class="sboard-mascot" data-sboard-mascot>
+                <span class="sboard-bubble" data-sboard-bubble>Typing up a fast website...</span>
+                <img class="sboard-swan" src="assets/swan-peek.png" width="640" height="631" alt="" data-sboard-swan>
+              </div>
+
+              <!-- 4 Floating satellite tags around the container corners -->
+              <div class="sboard-tags" data-sflow-chips>
+                <span class="sboard-tag sboard-tag--tl">Next.js</span>
+                <span class="sboard-tag sboard-tag--tr">React</span>
+                <span class="sboard-tag sboard-tag--bl">TypeScript</span>
+                <span class="sboard-tag sboard-tag--br">CMS</span>
+              </div>
+
+              <!-- Clean light whiteboard container -->
+              <div class="sboard-card">
+                <div class="sboard-canvas">
+                  <!-- 01 Website: live code editor + live layout preview -->
+                  <div class="sflow-visual wb-scene wb-scene--web is-active" data-sflow-visual="website">
+                    <div class="wb-code">
+                      <div class="wb-code-dots"><i></i><i></i><i></i></div>
+                      <div class="wb-code-lines">
+                        <span class="wcl wcl--1" style="--w:64%;--c:#789ac3"></span>
+                        <span class="wcl wcl--2" style="--w:42%;--c:#f5b971"></span>
+                        <span class="wcl wcl--3" style="--w:78%;--c:#93c5fd"></span>
+                        <span class="wcl wcl--4" style="--w:54%;--c:#86efac"></span>
+                        <span class="wcl wcl--5" style="--w:84%;--c:#e2e8f0"></span>
+                        <span class="wcl wcl--6" style="--w:48%;--c:#f5b971"></span>
+                        <span class="wcl wcl--7" style="--w:66%;--c:#93c5fd"></span>
+                      </div>
+                    </div>
+                    <div class="wb-preview">
+                      <span class="wb-prev-hero"></span>
+                      <span class="wb-prev-row"></span>
+                      <span class="wb-prev-row wb-prev-row--short"></span>
+                      <div class="wb-prev-cards"><i></i><i></i></div>
+                    </div>
+                  </div>
+
+                  <!-- 02 Custom Software: cloud hub + dotted streams + 3 server blocks + 99.9% -->
+                  <div class="sflow-visual wb-scene wb-scene--software" data-sflow-visual="software">
+                    <span class="wb-uptime"><i></i>99.9%</span>
+                    <div class="wb-cloud" aria-hidden="true">
+                      <svg viewBox="0 0 110 64" fill="none">
+                        <path d="M28 52h56a17 17 0 0 0 2.6-33.8A24 24 0 0 0 40.4 15 18 18 0 0 0 28 52Z" fill="#dbe7f5"/>
+                      </svg>
+                    </div>
+                    <svg class="wb-links" viewBox="0 0 260 44" fill="none" aria-hidden="true">
+                      <path class="wb-dash" d="M130 2 L48 40"/>
+                      <path class="wb-dash" d="M130 2 L130 40"/>
+                      <path class="wb-dash" d="M130 2 L212 40"/>
+                    </svg>
+                    <div class="wb-servers">
+                      <div class="wb-srv"><i></i><b></b><span></span><span></span></div>
+                      <div class="wb-srv"><i></i><b></b><span></span><span></span></div>
+                      <div class="wb-srv"><i></i><b></b><span></span><span></span></div>
+                    </div>
+                  </div>
+
+                  <!-- 03 Web Applications & SaaS: rising bars + trend line + magnifying glass + +128% -->
+                  <div class="sflow-visual wb-scene wb-scene--saas" data-sflow-visual="saas">
+                    <span class="wb-growth">+128%</span>
+                    <div class="wb-bars">
+                      <span style="--h:28%;--i:0"></span>
+                      <span style="--h:42%;--i:1"></span>
+                      <span style="--h:56%;--i:2"></span>
+                      <span style="--h:70%;--i:3"></span>
+                      <span style="--h:88%;--i:4"></span>
+                    </div>
+                    <svg class="wb-trend" viewBox="0 0 280 150" fill="none" aria-hidden="true">
+                      <path class="wb-trend-path" d="M22 128 L82 104 L142 110 L198 64 L256 26" stroke="#22a566" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+                    </svg>
+                    <span class="wb-loupe" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <circle cx="20" cy="20" r="13" stroke="#13273f" stroke-width="3.4" fill="rgba(255,255,255,0.45)"/>
+                        <path d="M30 30 L42 42" stroke="#13273f" stroke-width="4" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  </div>
+
+                  <!-- 04 UI/UX Design: animated pen drawing Bezier curve + anchor handles + UI block -->
+                  <div class="sflow-visual wb-scene wb-scene--design" data-sflow-visual="design">
+                    <svg class="wb-bezier" viewBox="0 0 280 150" fill="none" aria-hidden="true">
+                      <path class="wb-curve-path" d="M24 122 C 68 20, 122 24, 158 84 S 228 134, 256 44" stroke="#4e78a6" stroke-width="3.2" stroke-linecap="round" pathLength="1"/>
+                      <g class="wb-anchors">
+                        <line x1="24" y1="122" x2="68" y2="38" stroke="rgba(19,39,63,0.28)" stroke-width="1.4" stroke-dasharray="3 3"/>
+                        <circle cx="68" cy="38" r="4" fill="#ffffff" stroke="#4e78a6" stroke-width="2"/>
+                        <rect x="20" y="118" width="8" height="8" rx="1.5" fill="#4e78a6"/>
+                        <rect x="154" y="80" width="8" height="8" rx="1.5" fill="#4e78a6"/>
+                        <rect x="252" y="40" width="8" height="8" rx="1.5" fill="#4e78a6"/>
+                      </g>
+                    </svg>
+                    <span class="wb-pen" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" fill="none">
+                        <path d="M28 5 L31 8 L13 26 L7 29 L10 23 Z" fill="#13273f"/>
+                        <path d="M24 9 L27 12" stroke="#ffffff" stroke-width="1.8"/>
+                      </svg>
+                    </span>
+                    <div class="wb-design-card">
+                      <span></span><i></i><i></i>
+                    </div>
+                  </div>
+
+                  <!-- 05 AI & Automation: animated chat prompt + AI buddy bubble + typing dots -->
+                  <div class="sflow-visual wb-scene wb-scene--ai" data-sflow-visual="ai">
+                    <div class="wb-chat-user">
+                      <span></span>
+                    </div>
+                    <div class="wb-chat-bot">
+                      <span class="wb-bot-avatar">✦</span>
+                      <div class="wb-bot-msg">
+                        <span class="wbm wbm--1"></span>
+                        <span class="wbm wbm--2"></span>
+                        <span class="wbm wbm--3"></span>
+                      </div>
+                    </div>
+                    <div class="wb-chat-bar">
+                      <div class="wb-typing"><i></i><i></i><i></i></div>
+                      <span class="wb-send">→</span>
+                    </div>
+                  </div>
+
+                  <!-- 06 Mobile Apps: floating phone + notification slide-down + cards -->
+                  <div class="sflow-visual wb-scene wb-scene--mobile" data-sflow-visual="mobile">
+                    <div class="wb-phone">
+                      <span class="wb-notch"></span>
+                      <div class="wb-toast">
+                        <i></i>
+                        <div><b></b><span></span></div>
+                      </div>
+                      <div class="wb-phone-cards">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sboard-caption">
+                  <span class="sboard-dot"></span>
+                  <span data-sflow-active-name>Website Design &amp; Development</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-foot" data-reveal>
+          <p class="services-foot-quote">Not sure where to begin? Describe the challenge. We will help you find the right current.</p>
+          <a class="link-arrow" href="#contact">Talk through your project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Selected Work (5 Concept Projects in Staggered Editorial Grid) -->
+    <section class="section work-ref" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="ref-head" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Selected Work</p>
+            <h2 class="section-title" id="work-heading" data-split>
+              Built with purpose. Designed to <em class="serif-em">make an impact.</em>
+            </h2>
+          </div>
+          <div class="ref-head-side">
+            <p class="section-lead">A set of demonstration concepts that show how we think, design and build across commerce, SaaS, corporate websites, automation and mobile.</p>
+            <a class="link-arrow ref-head-link" href="#contact">Start a project like these <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <p class="concept-note" data-reveal>
+          These are illustrative concept projects, not client engagements. They show our approach and craft without inventing client names, results or testimonials.
+        </p>
+
+        <div class="projects-editorial">
+          <!-- Concept 01 -->
+          <article class="proj-card proj-card--span7" data-reveal>
+            <button class="proj-btn" type="button" aria-haspopup="dialog" data-project="e-commerce-experience">
+              <div class="proj-top">
+                <span class="proj-badge"><i></i>Concept 01</span>
+                <span class="proj-demo">Demonstration</span>
+              </div>
+              <div class="proj-frame">
+                <div class="proj-visual proj-visual--4x3 proj-visual--ecom">
+                  <img src="assets/work-ecommerce.webp" alt="" loading="lazy">
+                  <div class="proj-scrim"></div>
+                  <div class="pv-top">
+                    <span class="pv-brand">Forma</span>
+                    <span class="pv-nav"><span>Shop</span><span>Story</span><span>Bag (0)</span></span>
+                  </div>
+                  <div class="pv-bottom">
+                    <div>
+                      <span class="pv-kicker">Concept product · 01</span>
+                      <span class="pv-title">Mono Headphones</span>
+                      <span class="pv-sub">Quiet form. Full sound.</span>
+                    </div>
+                    <span class="pv-circle">↗</span>
+                  </div>
+                </div>
+              </div>
+              <div class="proj-info">
+                <div>
+                  <p class="proj-meta">E-commerce Website <span>·</span> Retail &amp; Lifestyle</p>
+                  <h3 class="proj-title">E-commerce Experience</h3>
+                  <p class="proj-summary">An editorial commerce concept that puts product story, clarity and a frictionless path to purchase first.</p>
+                  <ul class="proj-tech" aria-label="Technology labels">
+                    <li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li>
+                  </ul>
+                </div>
+                <span class="proj-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow-ne"/></svg></span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Concept 02 -->
+          <article class="proj-card proj-card--span5 proj-card--offset-lg" data-reveal style="--d:80ms">
+            <button class="proj-btn" type="button" aria-haspopup="dialog" data-project="saas-analytics-dashboard">
+              <div class="proj-top">
+                <span class="proj-badge"><i></i>Concept 02</span>
+                <span class="proj-demo">Demonstration</span>
+              </div>
+              <div class="proj-frame">
+                <div class="proj-visual proj-visual--4x3 proj-visual--saas">
+                  <img src="assets/work-waves.webp" alt="" loading="lazy" class="pv-bg-dim">
+                  <div class="pv-dashboard">
+                    <div class="pv-dash-head">
+                      <div><span class="pv-kicker">Workspace</span><span class="pv-dash-title">Overview</span></div>
+                      <span class="pv-chip">Sample data</span>
+                    </div>
+                    <div class="pv-dash-kpis">
+                      <div><span>Active</span><strong>2,480</strong></div>
+                      <div><span>Conv.</span><strong>4.8%</strong></div>
+                      <div><span>Retain</span><strong>91%</strong></div>
+                    </div>
+                    <svg class="pv-dash-spark" viewBox="0 0 300 72" aria-hidden="true">
+                      <path d="M4 58 C34 54 44 40 72 44 C98 48 112 28 140 32 C168 36 182 18 214 22 C240 26 262 12 296 8 L296 70 L4 70 Z" fill="rgba(120,154,195,0.28)"/>
+                      <path d="M4 58 C34 54 44 40 72 44 C98 48 112 28 140 32 C168 36 182 18 214 22 C240 26 262 12 296 8" fill="none" stroke="#c8ced7" stroke-width="2.2" stroke-linecap="round"/>
+                      <circle cx="296" cy="8" r="3.6" fill="#f4f3ef"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="proj-info">
+                <div>
+                  <p class="proj-meta">Web Application / SaaS <span>·</span> Software &amp; Data</p>
+                  <h3 class="proj-title">SaaS Analytics Dashboard</h3>
+                  <p class="proj-summary">A clear, decision-focused analytics workspace for teams that need to see what matters.</p>
+                  <ul class="proj-tech" aria-label="Technology labels">
+                    <li>React</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li>
+                  </ul>
+                </div>
+                <span class="proj-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow-ne"/></svg></span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Concept 03 -->
+          <article class="proj-card proj-card--span5" data-reveal>
+            <button class="proj-btn" type="button" aria-haspopup="dialog" data-project="corporate-website">
+              <div class="proj-top">
+                <span class="proj-badge"><i></i>Concept 03</span>
+                <span class="proj-demo">Demonstration</span>
+              </div>
+              <div class="proj-frame">
+                <div class="proj-visual proj-visual--4x5 proj-visual--corp">
+                  <img src="assets/work-corporate.webp" alt="" loading="lazy">
+                  <div class="proj-scrim"></div>
+                  <div class="pv-top">
+                    <span class="pv-brand">Studio</span>
+                    <span class="pv-nav"><span>Work</span><span>Contact</span></span>
+                  </div>
+                  <div class="pv-bottom">
+                    <div>
+                      <span class="pv-kicker">Architecture &amp; place</span>
+                      <span class="pv-title">Spaces that hold <em>their light.</em></span>
+                      <span class="pv-sub">Concept editorial website</span>
+                    </div>
+                    <span class="pv-circle">↗</span>
+                  </div>
+                </div>
+              </div>
+              <div class="proj-info">
+                <div>
+                  <p class="proj-meta">Corporate Website <span>·</span> Professional Services</p>
+                  <h3 class="proj-title">Corporate Website</h3>
+                  <p class="proj-summary">A confident digital presence that turns a complex organization into a clear, coherent story.</p>
+                  <ul class="proj-tech" aria-label="Technology labels">
+                    <li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>CMS integration</li>
+                  </ul>
+                </div>
+                <span class="proj-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow-ne"/></svg></span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Concept 04 -->
+          <article class="proj-card proj-card--span7 proj-card--offset-md" data-reveal style="--d:80ms">
+            <button class="proj-btn" type="button" aria-haspopup="dialog" data-project="business-automation-platform">
+              <div class="proj-top">
+                <span class="proj-badge"><i></i>Concept 04</span>
+                <span class="proj-demo">Demonstration</span>
+              </div>
+              <div class="proj-frame">
+                <div class="proj-visual proj-visual--4x3 proj-visual--auto">
+                  <img src="assets/work-automation.webp" alt="" loading="lazy" class="pv-bg-dim">
+                  <div class="pv-workflow">
+                    <div class="pv-dash-head">
+                      <div><span class="pv-kicker">Workflow · concept</span><span class="pv-dash-title">Invoice intake</span></div>
+                      <span class="pv-chip pv-chip--live"><i></i>Running</span>
+                    </div>
+                    <div class="pv-steps">
+                      <div class="pv-step"><b>01</b><div><strong>Request received</strong><span>Intake form · complete</span></div><em>Done</em></div>
+                      <div class="pv-step"><b>02</b><div><strong>Approval routed</strong><span>Owner · Finance team</span></div><em>In review</em></div>
+                      <div class="pv-step"><b>03</b><div><strong>Report updated</strong><span>Live summary · automatic</span></div><em>Ready</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="proj-info">
+                <div>
+                  <p class="proj-meta">Custom Software / Automation <span>·</span> Operations &amp; Services</p>
+                  <h3 class="proj-title">Business Automation Platform</h3>
+                  <p class="proj-summary">A workflow platform concept that connects requests, approvals and reporting in one place.</p>
+                  <ul class="proj-tech" aria-label="Technology labels">
+                    <li>Python</li><li>Node.js</li><li>PostgreSQL</li><li>API integration</li>
+                  </ul>
+                </div>
+                <span class="proj-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow-ne"/></svg></span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Concept 05 -->
+          <article class="proj-card proj-card--span12" data-reveal>
+            <button class="proj-btn" type="button" aria-haspopup="dialog" data-project="digital-product-experience">
+              <div class="proj-top">
+                <span class="proj-badge"><i></i>Concept 05</span>
+                <span class="proj-demo">Demonstration</span>
+              </div>
+              <div class="proj-frame">
+                <div class="proj-visual proj-visual--16x9 proj-visual--product">
+                  <img src="assets/swan-closeup.webp" alt="" loading="lazy" class="pv-feather-bg">
+                  <span class="pv-float-kicker">Digital product · concept</span>
+                  <span class="pv-float-pill"><i></i>Everyday calm</span>
+                  <div class="pv-phones">
+                    <div class="pv-phone pv-phone--left">
+                      <span class="pv-kicker">This week</span>
+                      <strong>Small steps, clearly seen.</strong>
+                      <div class="pv-phone-bars">
+                        <span style="--w:52%"></span><span style="--w:78%"></span><span style="--w:64%"></span><span style="--w:90%"></span><span style="--w:72%"></span>
+                      </div>
+                    </div>
+                    <div class="pv-phone pv-phone--right">
+                      <span class="pv-kicker">Good evening</span>
+                      <strong>Unwind gently</strong>
+                      <div class="pv-phone-img">
+                        <img src="assets/swan-closeup.webp" alt="" loading="lazy">
+                        <span><em>Begin gently.</em></span>
+                      </div>
+                      <span class="pv-phone-cta">Start today’s moment →</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="proj-info">
+                <div>
+                  <p class="proj-meta">Mobile App / Product Design <span>·</span> Health &amp; Wellbeing</p>
+                  <h3 class="proj-title">Digital Product Experience</h3>
+                  <p class="proj-summary">A mobile product concept that turns a daily routine into a calm, guided experience.</p>
+                  <ul class="proj-tech" aria-label="Technology labels">
+                    <li>TypeScript</li><li>Cross-platform development</li><li>API integration</li><li>Figma</li>
+                  </ul>
+                </div>
+                <span class="proj-arrow" aria-hidden="true"><svg class="icon"><use href="#arrow-ne"/></svg></span>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Value Band Marquee -->
+    <div class="value-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Grace in form</span><i class="marquee-star">✦</i>
+          <span>Rigour in function</span><i class="marquee-star">✦</i>
+          <span>Ideas in motion</span><i class="marquee-star">✦</i>
+          <span>Craft in every detail</span><i class="marquee-star">✦</i>
+          <span>Built for what’s next</span><i class="marquee-star">✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Grace in form</span><i class="marquee-star">✦</i>
+          <span>Rigour in function</span><i class="marquee-star">✦</i>
+          <span>Ideas in motion</span><i class="marquee-star">✦</i>
+          <span>Craft in every detail</span><i class="marquee-star">✦</i>
+          <span>Built for what’s next</span><i class="marquee-star">✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Why MIRENSWAN (4 Principles) -->
+    <section class="section why-section" id="why" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="ref-head" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Why <span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span></p>
+            <h2 class="section-title" id="why-heading" data-split>
+              Thoughtful by design. Precise by <em class="serif-em">engineering.</em>
+            </h2>
+          </div>
+          <div class="ref-head-side">
+            <p class="section-lead">Our work is guided by four principles. They shape what we recommend, what we build and what we choose not to do.</p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card" data-reveal>
+            <span class="principle-ghost" aria-hidden="true">01</span>
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#ic-compass"/></svg></span>
+              <span class="principle-tag">Principle 01</span>
+            </div>
+            <h3>Design with Purpose</h3>
+            <p>Every design decision should serve a meaningful user or business objective.</p>
+          </article>
+
+          <article class="principle-card" data-reveal style="--d:60ms">
+            <span class="principle-ghost" aria-hidden="true">02</span>
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#ic-precision"/></svg></span>
+              <span class="principle-tag">Principle 02</span>
+            </div>
+            <h3>Engineering with Precision</h3>
+            <p>We prioritize performance, reliability, maintainability and clean architecture.</p>
+          </article>
+
+          <article class="principle-card" data-reveal style="--d:120ms">
+            <span class="principle-ghost" aria-hidden="true">03</span>
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#ic-layers"/></svg></span>
+              <span class="principle-tag">Principle 03</span>
+            </div>
+            <h3>Built Around Your Business</h3>
+            <p>We understand the challenge before recommending the technology.</p>
+          </article>
+
+          <article class="principle-card" data-reveal style="--d:180ms">
+            <span class="principle-ghost" aria-hidden="true">04</span>
+            <div class="principle-top">
+              <span class="principle-icon" aria-hidden="true"><svg class="icon"><use href="#ic-orbit"/></svg></span>
+              <span class="principle-tag">Principle 04</span>
+            </div>
+            <h3>Ready for What’s Next</h3>
+            <p>We build digital solutions designed to adapt and evolve.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Technology Stack -->
+    <section class="section tech-section" id="technology" aria-labelledby="technology-heading">
+      <div class="container">
+        <div class="ref-head" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The Technology Behind The Experience</p>
+            <h2 class="section-title" id="technology-heading" data-split>
+              Modern technology. Built around the <em class="serif-em">right solution.</em>
+            </h2>
+          </div>
+          <div class="ref-head-side">
+            <p class="section-lead">We choose tools to fit the problem, the team and the road ahead. The stack below is the one we use to design, build and ship dependable digital products.</p>
+          </div>
+        </div>
+
+        <div class="tech-marquee" aria-hidden="true">
+          <div class="marquee-track marquee-track--reverse">
+            <div class="marquee-group">
+              <span>React</span><i class="marquee-star">✦</i>
+              <span>Next.js</span><i class="marquee-star">✦</i>
+              <span>TypeScript</span><i class="marquee-star">✦</i>
+              <span>Node.js</span><i class="marquee-star">✦</i>
+              <span>Python</span><i class="marquee-star">✦</i>
+              <span>PostgreSQL</span><i class="marquee-star">✦</i>
+              <span>Supabase</span><i class="marquee-star">✦</i>
+              <span>Figma</span><i class="marquee-star">✦</i>
+              <span>Tailwind CSS</span><i class="marquee-star">✦</i>
+              <span>Vercel</span><i class="marquee-star">✦</i>
+              <span>AI APIs</span><i class="marquee-star">✦</i>
+            </div>
+            <div class="marquee-group">
+              <span>React</span><i class="marquee-star">✦</i>
+              <span>Next.js</span><i class="marquee-star">✦</i>
+              <span>TypeScript</span><i class="marquee-star">✦</i>
+              <span>Node.js</span><i class="marquee-star">✦</i>
+              <span>Python</span><i class="marquee-star">✦</i>
+              <span>PostgreSQL</span><i class="marquee-star">✦</i>
+              <span>Supabase</span><i class="marquee-star">✦</i>
+              <span>Figma</span><i class="marquee-star">✦</i>
+              <span>Tailwind CSS</span><i class="marquee-star">✦</i>
+              <span>Vercel</span><i class="marquee-star">✦</i>
+              <span>AI APIs</span><i class="marquee-star">✦</i>
+            </div>
+          </div>
+        </div>
+
+        <div class="tech-list">
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Frontend</h3>
+                <p>Fast, accessible interfaces with thoughtful interaction.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Backend</h3>
+                <p>Reliable application logic and well-designed APIs.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>Node.js</li><li>Python</li><li>APIs</li>
+            </ul>
+          </div>
+
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Databases</h3>
+                <p>Structured data foundations that stay clear as products grow.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>PostgreSQL</li><li>Supabase</li><li>MongoDB</li>
+            </ul>
+          </div>
+
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">04</span>
+              <div>
+                <h3>Design</h3>
+                <p>Clear systems that turn complex ideas into usable interfaces.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>Figma</li><li>Prototyping</li><li>Design systems</li>
+            </ul>
+          </div>
+
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">05</span>
+              <div>
+                <h3>Infrastructure</h3>
+                <p>Modern delivery and dependable hosting.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>Vercel</li><li>GitHub</li><li>Cloud hosting</li><li>CI/CD</li>
+            </ul>
+          </div>
+
+          <div class="tech-row" data-reveal>
+            <div class="tech-row-head">
+              <span class="tech-num" aria-hidden="true">06</span>
+              <div>
+                <h3>AI</h3>
+                <p>Applied intelligence inside real business workflows.</p>
+              </div>
+            </div>
+            <ul class="tech-pills">
+              <li>AI API integrations</li><li>Workflow automation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="services-foot" data-reveal>
+          <p class="services-foot-quote">The stack is a means. The outcome for your business is the point.</p>
+          <a class="link-arrow" href="#contact">Talk through your project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave divider into Process -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave wave--back" viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/></svg>
+      <svg class="wave wave--front" viewBox="0 0 2880 60" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/>
+        <path class="wave-crest" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36"/>
+      </svg>
+    </div>
+
+    <!-- 8. Process (How We Work — 4 Stages + Pinned Swimming Swan Lane) -->
+    <section class="approach" id="process" aria-labelledby="process-heading">
+      <div class="process-pin">
+        <div class="process-sticky">
+          <div class="container process-head">
+            <div class="process-intro" data-reveal>
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>How We Work</p>
+              <h2 class="section-title" id="process-heading" data-split>Follow the current from first conversation to <em class="serif-em">final launch.</em></h2>
+              <p class="section-lead">A clear process keeps creative work ambitious and delivery grounded. Watch Mira swim through each stage as you scroll.</p>
+            </div>
+            <div class="process-note-wrap" data-reveal style="--d:120ms">
+              <p class="process-note">Four calm stages, from discovery to launch and evolution.</p>
+              <a class="link-arrow" href="#contact">Begin at discovery <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            </div>
+          </div>
+
+          <div class="process-viewport" data-process-viewport>
+            <ol class="process-track" data-process-track>
+              <li class="process-card" data-step data-label="Discover">
+                <div class="process-top">
+                  <span class="process-num">01</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-chat"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">Stage 01</span>
+                  <h3>Discover</h3>
+                  <p>Understand the business, objectives, users and challenges. Stakeholder conversations, requirements and technical review.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Define &amp; Design">
+                <div class="process-top">
+                  <span class="process-num">02</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-pen"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">Stage 02</span>
+                  <h3>Define &amp; Design</h3>
+                  <p>Establish strategy, structure, user experience and visual direction. Scope, information architecture, wireframes and UI direction.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Develop">
+                <div class="process-top">
+                  <span class="process-num">03</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-code"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">Stage 03</span>
+                  <h3>Develop</h3>
+                  <p>Build, integrate, test and refine the solution. Iterative builds, integrations, accessibility and quality checks.</p>
+                </div>
+              </li>
+              <li class="process-card" data-step data-label="Launch &amp; Evolve">
+                <div class="process-top">
+                  <span class="process-num">04</span>
+                  <span class="process-icon"><svg aria-hidden="true"><use href="#ic-launch"/></svg></span>
+                </div>
+                <div class="process-body">
+                  <span class="process-tag">Stage 04</span>
+                  <h3>Launch &amp; Evolve</h3>
+                  <p>Deploy, hand over and support the product as the business grows. Deployment, documentation, training and planned improvements.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="process-foot">
+            <div class="process-lane" aria-hidden="true">
+              <div class="lane-water lane-water--back" aria-hidden="true">
+                <svg class="lane-wave lane-wave--back" viewBox="0 0 2880 60" preserveAspectRatio="none" focusable="false"><path d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/></svg>
+              </div>
+              <div class="lane-track">
+                <span class="lane-swimmer" data-swimmer>
+                  <span class="lane-bubble"><i data-lane-num>01</i><span data-lane-text>Discover</span></span>
+                  <span class="lane-wake"><i></i><i></i><i></i></span>
+                  <span class="lane-swan" aria-hidden="true">
+                    <img class="lane-swan-img" src="assets/swan-swim.png" width="480" height="637" alt="">
+                  </span>
+                </span>
+              </div>
+              <div class="lane-water lane-water--front" aria-hidden="true">
+                <svg class="lane-wave lane-wave--front" viewBox="0 0 2880 60" preserveAspectRatio="none" focusable="false">
+                  <path class="lane-wave-fill" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/>
+                  <path class="lane-wave-crest" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36"/>
+                </svg>
+              </div>
+            </div>
+            <div class="process-progress" aria-hidden="true"><span data-process-progress></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Audience (Built For Ambition — 4 Bento Cards) -->
+    <section class="section audience-section" id="audience" aria-labelledby="audience-heading">
+      <div class="container">
+        <div class="ref-head" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Built For Ambition</p>
+            <h2 class="section-title" id="audience-heading" data-split>
+              Whether you’re starting something new or <em class="serif-em">scaling what already works.</em>
+            </h2>
+          </div>
+          <div class="ref-head-side">
+            <p class="section-lead">Different stages bring different questions. We adapt the scope, pace and technology to where your business is now — and where it needs to go.</p>
+          </div>
+        </div>
+
+        <div class="audience-grid">
+          <article class="aud-card aud-card--span7 aud-card--tint1" data-reveal>
+            <div class="aud-body aud-body--narrow">
+              <p class="aud-focus">01 <span>·</span> MVP · Product design · Launch</p>
+              <h3>Startups</h3>
+              <p>You have a sharp idea and need a partner who can shape it, build it and help you learn from it.</p>
+            </div>
+            <div class="aud-art aud-art--corner" aria-hidden="true">
+              <svg viewBox="0 0 260 170" fill="none">
+                <g stroke="rgba(19,39,63,0.16)" stroke-width="1">
+                  <ellipse cx="130" cy="86" rx="104" ry="46"/>
+                  <ellipse cx="130" cy="86" rx="104" ry="46" transform="rotate(32 130 86)"/>
+                  <ellipse cx="130" cy="86" rx="104" ry="46" transform="rotate(-32 130 86)"/>
+                </g>
+                <circle cx="130" cy="86" r="22" fill="url(#aud-orb)"/>
+                <circle cx="218" cy="56" r="4.5" fill="#4f78a6"/>
+                <circle cx="68" cy="122" r="3.2" fill="#789ac3"/>
+                <circle cx="195" cy="126" r="2.4" fill="#9fb8d4"/>
+                <path d="M130 50v14M130 108v14M94 86h14M152 86h14" stroke="rgba(19,39,63,0.3)" stroke-width="1"/>
+                <defs>
+                  <radialGradient id="aud-orb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(122 77) rotate(48) scale(36)">
+                    <stop stop-color="#FFFFFF"/><stop offset="0.42" stop-color="#DCE7F3"/><stop offset="0.82" stop-color="#8FB0D5"/><stop offset="1" stop-color="#35577D"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="aud-sign"><span></span><span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span></div>
+          </article>
+
+          <article class="aud-card aud-card--span5 aud-card--tint2" data-reveal style="--d:60ms">
+            <div class="aud-body">
+              <p class="aud-focus">02 <span>·</span> Websites · Automation · Systems</p>
+              <h3>Growing Businesses</h3>
+              <p>Your operations are expanding and your digital tools need to keep pace without adding friction.</p>
+            </div>
+            <div class="aud-art aud-art--stack" aria-hidden="true">
+              <svg viewBox="0 0 260 170" fill="none">
+                <rect x="22" y="118" width="24" height="36" rx="3" fill="rgba(19,39,63,0.07)" stroke="rgba(19,39,63,0.12)"/>
+                <rect x="62" y="96" width="24" height="58" rx="3" fill="rgba(19,39,63,0.07)" stroke="rgba(19,39,63,0.12)"/>
+                <rect x="102" y="72" width="24" height="82" rx="3" fill="rgba(19,39,63,0.07)" stroke="rgba(19,39,63,0.12)"/>
+                <rect x="142" y="44" width="24" height="110" rx="3" fill="rgba(19,39,63,0.07)" stroke="rgba(19,39,63,0.12)"/>
+                <rect x="182" y="18" width="24" height="136" rx="3" fill="url(#aud-bar)" stroke="rgba(79,120,166,0.55)"/>
+                <path d="M34 116 C 74 104, 92 82, 128 72 C 158 64, 176 44, 226 30" stroke="#4f78a6" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="226" cy="30" r="4" fill="#ffffff" stroke="#4f78a6" stroke-width="1.5"/>
+                <circle cx="226" cy="30" r="10" stroke="rgba(19,39,63,0.16)"/>
+                <path d="M22 154h220" stroke="rgba(19,39,63,0.16)"/>
+                <defs>
+                  <linearGradient id="aud-bar" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#6f97c2" stop-opacity="0.85"/><stop offset="1" stop-color="#b9d0e8" stop-opacity="0.35"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="aud-sign"><span></span><span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span></div>
+          </article>
+
+          <article class="aud-card aud-card--span5 aud-card--tint1" data-reveal style="--d:120ms">
+            <div class="aud-body">
+              <p class="aud-focus">03 <span>·</span> Modernisation · Portals · Platforms</p>
+              <h3>Established Companies</h3>
+              <p>You need modern digital experiences and internal systems that meet a higher standard of reliability.</p>
+            </div>
+            <div class="aud-art aud-art--stack" aria-hidden="true">
+              <svg viewBox="0 0 260 170" fill="none">
+                <g stroke="rgba(19,39,63,0.12)">
+                  <path d="M18 146h224M18 146V36M242 146V60"/>
+                  <path d="M18 76h224M18 111h224"/>
+                </g>
+                <g fill="rgba(19,39,63,0.07)">
+                  <rect x="32" y="44" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/>
+                  <rect x="58" y="44" width="14" height="20" rx="1.5"/><rect x="84" y="44" width="14" height="20" rx="1.5"/>
+                  <rect x="110" y="44" width="14" height="20" rx="1.5"/><rect x="136" y="44" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/>
+                  <rect x="162" y="44" width="14" height="20" rx="1.5"/><rect x="188" y="44" width="14" height="20" rx="1.5"/>
+                  <rect x="214" y="44" width="14" height="20" rx="1.5"/>
+                  <rect x="32" y="78" width="14" height="20" rx="1.5"/><rect x="58" y="78" width="14" height="20" rx="1.5"/>
+                  <rect x="84" y="78" width="14" height="20" rx="1.5"/><rect x="110" y="78" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/>
+                  <rect x="136" y="78" width="14" height="20" rx="1.5"/><rect x="162" y="78" width="14" height="20" rx="1.5"/>
+                  <rect x="188" y="78" width="14" height="20" rx="1.5"/><rect x="214" y="78" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/>
+                  <rect x="32" y="112" width="14" height="20" rx="1.5"/><rect x="58" y="112" width="14" height="20" rx="1.5"/>
+                  <rect x="84" y="112" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/><rect x="110" y="112" width="14" height="20" rx="1.5"/>
+                  <rect x="136" y="112" width="14" height="20" rx="1.5"/><rect x="162" y="112" width="14" height="20" rx="1.5"/>
+                  <rect x="188" y="112" width="14" height="20" rx="1.5" fill="#6f97c2" opacity="0.85"/><rect x="214" y="112" width="14" height="20" rx="1.5"/>
+                </g>
+                <path d="M62 28 C 106 12, 160 12, 210 30" stroke="rgba(19,39,63,0.3)" stroke-dasharray="3 4"/>
+                <circle cx="210" cy="30" r="3" fill="#4f78a6"/>
+              </svg>
+            </div>
+            <div class="aud-sign"><span></span><span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span></div>
+          </article>
+
+          <article class="aud-card aud-card--span7 aud-card--tint3" data-reveal style="--d:180ms">
+            <div class="aud-body aud-body--narrow">
+              <p class="aud-focus">04 <span>·</span> Strategy · Design · Development</p>
+              <h3>Entrepreneurs &amp; Founders</h3>
+              <p>You want to turn a clear vision into a credible product or brand presence — without unnecessary complexity.</p>
+            </div>
+            <div class="aud-art aud-art--corner" aria-hidden="true">
+              <svg viewBox="0 0 260 170" fill="none">
+                <g stroke="rgba(19,39,63,0.16)">
+                  <circle cx="130" cy="84" r="66"/>
+                  <circle cx="130" cy="84" r="46" stroke-dasharray="2 5"/>
+                </g>
+                <path d="M130 8v30M130 130v30M54 84h30M176 84h30" stroke="rgba(19,39,63,0.2)"/>
+                <circle cx="130" cy="84" r="26" fill="url(#aud-focus)"/>
+                <circle cx="130" cy="84" r="7" fill="#ffffff"/>
+                <circle cx="178" cy="46" r="3.4" fill="#789ac3"/>
+                <circle cx="82" cy="122" r="2.4" fill="#4f78a6" opacity="0.8"/>
+                <defs>
+                  <radialGradient id="aud-focus" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(122 75) rotate(48) scale(42)">
+                    <stop stop-color="#FFFFFF"/><stop offset="0.36" stop-color="#D6E3F1"/><stop offset="0.72" stop-color="#8FB0D5" stop-opacity="0.85"/><stop offset="1" stop-color="#35577D"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="aud-sign"><span></span><span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-num">05</span>Contact</p>
+          <h2 class="section-title" id="contact-title" data-split>Tell us about your project.</h2>
+          <p class="section-lead">Share a few details below. We will read them, ask good questions and come back with a clear next step.</p>
+          <ol class="next-steps">
+            <li><span>We read your note and reply with a few questions.</span></li>
+            <li><span>A short call to talk through goals and scope.</span></li>
+            <li><span>A clear proposal with a timeline and a cost.</span></li>
+          </ol>
+        </div>
+
+        <div class="form-card" data-reveal style="--d:100ms">
+          <div class="form-peek" aria-hidden="true">
+            <span class="peek-bubble" data-peek-bubble>Say hello.</span>
+            <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
+            <span class="peek-confetti">
+              <i style="--x:-58px;--y:-44px;--r:-46deg;--c:#56a8e0"></i>
+              <i style="--x:52px;--y:-52px;--r:38deg;--c:#4a93c7"></i>
+              <i style="--x:-34px;--y:-70px;--r:-22deg;--c:#7fbde9"></i>
+              <i style="--x:30px;--y:-78px;--r:28deg;--c:#56a8e0"></i>
+              <i style="--x:-72px;--y:-18px;--r:-64deg;--c:#4a93c7"></i>
+              <i style="--x:70px;--y:-22px;--r:54deg;--c:#7fbde9"></i>
+              <i style="--x:-8px;--y:-90px;--r:12deg;--c:#bcdcf3"></i>
+              <i style="--x:12px;--y:-64px;--r:-30deg;--c:#4a93c7"></i>
+            </span>
+          </div>
+
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Priya Shah" aria-describedby="err-name">
+                <p class="field-error" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="err-email">
+                <p class="field-error" id="err-email"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-need">What do you need?</label>
+                <div class="select-wrap">
+                  <select id="f-need" name="need" required aria-describedby="err-need">
+                    <option value="">Choose one</option>
+                    <option>New website</option>
+                    <option>Redesign of an existing site</option>
+                    <option>Development from a design</option>
+                    <option>Help after launch</option>
+                    <option>Not sure yet</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+                </div>
+                <p class="field-error" id="err-need"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-about">About your project</label>
+                <textarea id="f-about" name="about" rows="5" required minlength="20" placeholder="What are you building, and what should it do for your business?" aria-describedby="hint-about err-about"></textarea>
+                <p class="field-hint" id="hint-about">A few sentences are enough. 20 characters or more.</p>
+                <p class="field-error" id="err-about"></p>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--primary" type="submit" data-magnetic>Send inquiry <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+              <p class="form-note">We typically respond within one business day.</p>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <svg class="success-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+            <h3 id="success-title" tabindex="-1">Thank you.</h3>
+            <p id="success-text">Your inquiry has been received and saved. We will review your note and reply with a clear next step.</p>
+            <h4>Your inquiry</h4>
+            <pre class="success-summary" id="success-summary" tabindex="0"></pre>
+            <div class="success-actions">
+              <button class="btn btn--primary" type="button" id="copy-inquiry">Copy inquiry</button>
+              <button class="btn btn--ghost-dark" type="button" id="edit-inquiry">Edit details</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-divider wave-divider--footer" aria-hidden="true">
+    <svg class="wave wave--back" viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/></svg>
+    <svg class="wave wave--front" viewBox="0 0 2880 60" preserveAspectRatio="none">
+      <path class="wave-fill" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36 L2880 60 L0 60Z"/>
+      <path class="wave-crest" d="M0 36 C60 16 120 16 180 36 S300 56 360 36 S480 16 540 36 S660 56 720 36 S840 16 900 36 S1020 56 1080 36 S1200 16 1260 36 S1380 56 1440 36 S1560 16 1620 36 S1740 56 1800 36 S1920 16 1980 36 S2100 56 2160 36 S2280 16 2340 36 S2460 56 2520 36 S2640 16 2700 36 S2820 56 2880 36"/>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-grid--ref">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="MIRENSWAN — back to top">
+          <img class="brand-mark" src="assets/logo.png" width="909" height="692" alt="">
+          <span class="brand-word" aria-hidden="true"><span class="brand-word-strong">Miren</span><span class="brand-word-light">Swan</span></span>
+        </a>
+        <p class="footer-statement">Designing and engineering digital experiences for what’s next.</p>
+        <a class="footer-cta-pill" href="#contact">Start a conversation <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#approach">About</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services" data-open-service="0">Website Development</a></li>
+          <li><a href="#services" data-open-service="1">Custom Software</a></li>
+          <li><a href="#services" data-open-service="2">Web Applications</a></li>
+          <li><a href="#services" data-open-service="3">UI/UX Design</a></li>
+          <li><a href="#services" data-open-service="4">AI &amp; Automation</a></li>
+          <li><a href="#services" data-open-service="5">Mobile Apps</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li class="footer-muted">LinkedIn</li>
+          <li class="footer-muted">Instagram</li>
+          <li class="footer-muted">GitHub</li>
+        </ul>
+        <p class="footer-support">Beautifully Designed. Intelligently Engineered.</p>
+      </div>
+    </div>
+
+    <div class="container footer-base">
+      <p>© 2026 <span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span>. All rights reserved.</p>
+      <p class="footer-disclaimer">Concept projects are illustrative demonstrations, not client work.</p>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+
+    <div class="footer-giant" data-footer-giant>
+      <p class="footer-word" aria-label="MIRENSWAN">
+        <span class="gl" aria-hidden="true">M</span><span class="gl" aria-hidden="true">I</span><span class="gl" aria-hidden="true">R</span><span class="gl" aria-hidden="true">E</span><span class="gl" aria-hidden="true">N</span><span class="gl gl--accent" aria-hidden="true">S</span><span class="gl gl--accent" aria-hidden="true">W</span><span class="gl gl--accent" aria-hidden="true">A</span><span class="gl gl--accent" aria-hidden="true">N</span>
+      </p>
+      <button class="footer-swan" type="button" data-footer-swan aria-label="Say hello to the swan">
+        <span class="footer-swan-inner">
+          <span class="footer-swan-bubble" data-footer-bubble>Glide back soon!</span>
+          <span class="footer-swan-art">
+            <img class="footer-swan-body" src="assets/swan-excited-body.png" width="640" height="630" alt="" data-footer-body>
+            <img class="footer-swan-wing" src="assets/swan-excited-wing.png" width="640" height="630" alt="" aria-hidden="true">
+          </span>
+        </span>
+      </button>
+      <svg class="footer-wave" viewBox="0 0 2880 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20 C60 6 120 6 180 20 S300 34 360 20 S480 6 540 20 S660 34 720 20 S840 6 900 20 S1020 34 1080 20 S1200 6 1260 20 S1380 34 1440 20 S1560 6 1620 20 S1740 34 1800 20 S1920 6 1980 20 S2100 34 2160 20 S2280 6 2340 20 S2460 34 2520 20 S2640 6 2700 20 S2820 34 2880 20 L2880 40 L0 40Z"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- Swan guide: always-on 3D companion -->
+  <div class="swan-pal" data-swan-pal>
+    <p class="pal-bubble" data-pal-bubble role="status" aria-live="polite">Hello! I am Mira, your guide.</p>
+    <button class="pal-top" type="button" data-pal-top aria-label="Back to top" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+    </button>
+    <button class="pal-swan" type="button" data-swan-pal-btn aria-label="Swan guide. Click to say hello.">
+      <span class="pal-shadow" aria-hidden="true"></span>
+      <svg class="pal-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="pal-ring-track" cx="50" cy="50" r="46"/>
+        <circle class="pal-ring-progress" cx="50" cy="50" r="46" data-pal-progress/>
+      </svg>
+      <span class="pal-stage" data-pal-stage aria-hidden="true">
+        <img class="pal-img" src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png">
+      </span>
+    </button>
+  </div>
+
+  <!-- Concept Project Dialog -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">
+        <svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>
+      </button>
+      <p class="dialog-tag" id="dialog-kind">Concept study</p>
+      <h3 id="dialog-title">Project</h3>
+      <p class="dialog-subtitle" id="dialog-subtitle"></p>
+      <p class="dialog-summary" id="dialog-summary"></p>
+
+      <div class="dialog-two-col">
+        <div>
+          <h4>The challenge</h4>
+          <p class="dialog-copy" id="dialog-challenge"></p>
+        </div>
+        <div>
+          <h4>Our approach</h4>
+          <p class="dialog-copy" id="dialog-approach"></p>
+        </div>
+      </div>
+
+      <h4>Key highlights</h4>
+      <ul class="dialog-highlights" id="dialog-highlights"></ul>
+
+      <h4>Technology stack</h4>
+      <ul class="dialog-tech" id="dialog-tech"></ul>
+
+      <p class="dialog-demo-note" id="dialog-demo-note"></p>
+
+      <div class="dialog-foot">
+        <p>Demonstration concept — not a client engagement.</p>
+        <a class="link-arrow" href="#contact" data-dialog-cta>Start a similar project <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Article Reader Dialog -->
+  <dialog class="project-dialog article-dialog" id="article-dialog" aria-labelledby="article-dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" data-article-close aria-label="Close article">
+        <svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>
+      </button>
+      <p class="dialog-tag" id="article-dialog-meta">Insights</p>
+      <h3 id="article-dialog-title">Article</h3>
+      <p class="dialog-subtitle" id="article-dialog-intro"></p>
+      <div class="article-body" id="article-dialog-body"></div>
+      <div class="article-takeaway" id="article-dialog-takeaway"></div>
+      <div class="dialog-foot">
+        <p><span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span> Insights</p>
+        <a class="link-arrow" href="#contact" data-article-cta>Discuss this topic <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js" defer></script>
+  <script type="module" src="lagoon-waves.js"></script>
+</body>
+</html>

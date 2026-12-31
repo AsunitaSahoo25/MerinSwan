@@ -1,0 +1,73 @@
+import cors from "cors";
+import express from "express";
+import rateLimit from "express-rate-limit";
+import helmet from "helmet";
+import inquiryRoutes from "./routes/inquiry.routes.js";
+
+function parseAllowedOrigins() {
+  const raw = process.env.FRONTEND_URL || "http://localhost:3000";
+  return raw
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+const app = express();
+const allowedOrigins = parseAllowedOrigins();
+
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+
+app.use(helmet());
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "x-admin-key"],
+  })
+);
+
+app.use(
+  "/api",
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { ok: false, error: "Too many requests. Please try again later." },
+  })
+);
+
+app.use(express.json({ limit: "20kb" }));
+
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "MIRAN SWAN API" });
+});
+
+app.use("/api/inquiries", inquiryRoutes);
+
+app.use((_req, res) => {
+  res.status(404).json({ ok: false, error: "Not found." });
+});
+
+app.use((err, _req, res, _next) => {
+  if (err?.type === "entity.too.large") {
+    return res.status(413).json({ ok: false, error: "Request payload too large." });
+  }
+  if (err instanceof SyntaxError && "body" in err) {
+    return res.status(400).json({ ok: false, error: "Invalid JSON payload." });
+  }
+  if (err?.message === "Origin not allowed by CORS") {
+    return res.status(403).json({ ok: false, error: "Origin not allowed." });
+  }
+
+  console.error("Unhandled server error:", err?.message || "Unknown error");
+  return res.status(500).json({ ok: false, error: "Internal server error." });
+});
+
+export default app;

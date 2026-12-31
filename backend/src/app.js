@@ -4,12 +4,26 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import inquiryRoutes from "./routes/inquiry.routes.js";
 
+const LOCAL_DEV_ORIGINS = [
+  "http://localhost:5500",
+  "http://127.0.0.1:5500",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
 function parseAllowedOrigins() {
   const raw = process.env.FRONTEND_URL || "http://localhost:3000";
-  return raw
+  const configured = raw
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
+
+  if (process.env.NODE_ENV !== "production") {
+    return Array.from(new Set([...configured, ...LOCAL_DEV_ORIGINS]));
+  }
+  return configured;
 }
 
 const app = express();
@@ -46,7 +60,7 @@ app.use(
 app.use(express.json({ limit: "20kb" }));
 
 app.get("/api/health", (_req, res) => {
-  res.status(200).json({ status: "ok", service: "MIRAN SWAN API" });
+  res.status(200).json({ status: "ok", service: "MirenSwan API" });
 });
 
 app.use("/api/inquiries", inquiryRoutes);

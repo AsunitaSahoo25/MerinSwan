@@ -54,7 +54,7 @@ In `index.html` `<head>` (or via an inline script before `main.js`), set your Re
 
 *(Alternatively, set `window.API_BASE = "https://your-render-service.onrender.com";` before `main.js` loads.)*
 
-Then update `FRONTEND_URL` in Render to match your exact Vercel URL (e.g. `https://merin-swan.vercel.app`) so CORS allows form submissions.
+Then update `FRONTEND_URL` in Render to match your exact Vercel URL (e.g. `https://mirenswan.vercel.app`) so CORS allows form submissions.
 
 ---
 

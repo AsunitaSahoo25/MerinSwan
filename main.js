@@ -524,6 +524,20 @@
       }
     });
     setProcActive(current);
+    if (window.matchMedia("(max-width: 767px)").matches && approach) {
+      const rect = approach.getBoundingClientRect();
+      const span = Math.max(1, rect.height - window.innerHeight * 0.45);
+      const travel = clamp((window.innerHeight * 0.55 - rect.top) / span, 0, 1);
+      if (swimmer) {
+        const phase = travel * Math.PI * 2 * 3;
+        const waveY = -Math.sin(phase) * 9;
+        const waveTilt = -Math.cos(phase) * 8;
+        swimmer.style.setProperty("--progress", travel.toFixed(4));
+        swimmer.style.setProperty("--wave-y", waveY.toFixed(2) + "px");
+        swimmer.style.setProperty("--wave-tilt", waveTilt.toFixed(2) + "deg");
+      }
+      if (progressBar) progressBar.style.transform = `scaleX(${travel.toFixed(4)})`;
+    }
   }
 
   function updateProcess() {
@@ -748,6 +762,7 @@
   if (pal && hasIO) {
     const palObserver = new IntersectionObserver(
       (entries) => {
+        if (window.matchMedia("(max-width: 767px)").matches) return;
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
@@ -807,6 +822,13 @@
     if (palTop) {
       palTop.classList.toggle("is-show", showTop);
       palTop.tabIndex = showTop ? 0 : -1;
+    }
+    if (giant && window.matchMedia("(max-width: 767px)").matches) {
+      const hideInFooter = giant.getBoundingClientRect().top < window.innerHeight - 24;
+      pal.classList.toggle("is-hidden-mobile", hideInFooter);
+      if (hideInFooter && palBubble) palBubble.classList.remove("is-show");
+    } else {
+      pal.classList.remove("is-hidden-mobile");
     }
   }
 
@@ -1753,7 +1775,8 @@
     const bg = document.createElement("div");
     bg.className = "water-bg";
     bg.setAttribute("aria-hidden", "true");
-    ["lines", "lines-2"].forEach((kind) => {
+    const layers = section.classList.contains("hero") ? ["lines-2"] : ["lines", "lines-2"];
+    layers.forEach((kind) => {
       const layer = document.createElement("span");
       layer.className = "water-layer water-layer--" + kind;
       bg.appendChild(layer);

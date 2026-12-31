@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-on');}</script>
 </head>
@@ -131,7 +131,7 @@
           <p class="eyebrow rise" style="--d:0ms"><span class="eyebrow-dot" aria-hidden="true"></span>Beautifully designed. Intelligently engineered.</p>
           <h1 class="hero-title" id="hero-title" data-split>
             <span class="line">Where Ideas Take</span>
-            <span class="line"><em class="hero-accent">Digital Form.<svg class="title-squiggle" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 10 C 78 2, 150 14, 222 7 C 270 3, 318 8, 354 5"/></svg></em></span>
+            <span class="line"><em class="hero-accent">Digital Form.<svg class="title-squiggle" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="title-squiggle-main" pathLength="1" vector-effect="non-scaling-stroke" d="M 6 10 C 78 2, 150 14, 222 7 C 270 3, 318 8, 354 5"/><path class="title-squiggle-sub" pathLength="1" vector-effect="non-scaling-stroke" d="M 52 15 C 122 9, 200 17, 308 11"/></svg></em></span>
           </h1>
           <p class="hero-lead rise" style="--d:380ms">We create websites, software and digital experiences that bring ambitious ideas to life.</p>
           <div class="hero-actions rise" style="--d:470ms">
@@ -145,7 +145,7 @@
             <span class="hero-moon" aria-hidden="true"></span>
             <span class="hero-ripple" aria-hidden="true"><i></i><i></i><i></i></span>
             <button class="hero-swan-btn" type="button" data-hero-swan-btn aria-label="Click Mira the swan to change her expression and thought bubble">
-              <img class="hero-swan" src="assets/swan.png" width="368" height="600" alt="Mira the swan" data-hero-swan-img>
+              <img class="hero-swan" src="assets/swan.png" width="381" height="600" alt="Mira the swan" data-hero-swan-img>
             </button>
           </span>
 
@@ -196,6 +196,7 @@
             Technology should do more than work.
             <em class="accent-line">It should move businesses forward.</em>
           </h2>
+          <p class="brand-intro-statement">We design and build software for <em class="hero-accent brand-wave-highlight">growing businesses.<svg class="title-squiggle brand-wave-squiggle" viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="title-squiggle-main" pathLength="1" vector-effect="non-scaling-stroke" d="M 4 10 Q 24 2, 44 10 T 84 10 T 124 10 T 164 10 T 204 10 T 244 10 T 284 10 T 324 10 T 356 10"/><path class="title-squiggle-sub" pathLength="1" vector-effect="non-scaling-stroke" d="M 18 16 Q 38 9, 58 16 T 98 16 T 138 16 T 178 16 T 218 16 T 258 16 T 298 16 T 342 16"/></svg></em></p>
           <p class="brand-intro-lead">
             We bring design thinking and engineering together to create digital solutions that are purposeful, reliable and ready for what’s next. From your first digital idea to your next stage of growth, we help transform possibilities into practical technology.
           </p>
@@ -385,7 +386,7 @@
               <!-- Peeking 3D clay swan with feathers resting right over the top border -->
               <div class="sboard-mascot" data-sboard-mascot>
                 <span class="sboard-bubble" data-sboard-bubble>Typing up a fast website...</span>
-                <img class="sboard-swan" src="assets/swan-peek.png" width="640" height="631" alt="" data-sboard-swan>
+                <img class="sboard-swan" src="assets/swan-peek.png" width="640" height="640" alt="" data-sboard-swan>
               </div>
 
               <!-- 4 Floating satellite tags around the container corners -->
@@ -1060,7 +1061,7 @@
                   <span class="lane-bubble"><i data-lane-num>01</i><span data-lane-text>Discover</span></span>
                   <span class="lane-wake"><i></i><i></i><i></i></span>
                   <span class="lane-swan" aria-hidden="true">
-                    <img class="lane-swan-img" src="assets/swan-swim.png" width="480" height="637" alt="">
+                    <img class="lane-swan-img" src="assets/swan-swim.png" width="640" height="543" alt="">
                   </span>
                 </span>
               </div>
@@ -1212,6 +1213,116 @@
       </div>
     </section>
 
+    <!-- Insights (Thinking Ahead — Featured + Secondary + All 7 Readable) -->
+    <section class="section insights-section" id="insights" aria-labelledby="insights-heading">
+      <div class="container">
+        <div class="ref-head ref-head--compact" data-reveal>
+          <div class="ref-head-main">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Thinking Ahead</p>
+            <h2 class="section-title" id="insights-heading" data-split>
+              Perspectives on design, technology and <em class="serif-em">what’s next.</em>
+            </h2>
+          </div>
+          <div class="ref-head-action">
+            <button class="btn btn--ghost-dark" type="button" data-toggle-insights aria-expanded="false">View all 7 insights</button>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <!-- Featured Article 01 -->
+          <article class="insight-featured" data-reveal>
+            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="what-makes-a-business-website-effective">
+              <div class="insight-art insight-art--clarity" aria-hidden="true">
+                <span class="ia-num">01</span>
+                <span class="ia-ring"></span>
+                <span class="ia-orb"></span>
+                <span class="ia-lines"><i></i><i></i><i></i></span>
+              </div>
+              <p class="insight-meta">Web Strategy <span>·</span> 5 min read</p>
+              <h3>What makes a business website effective?</h3>
+              <p class="insight-excerpt">A beautiful website is not automatically an effective one. These are the qualities that help a site earn attention and turn it into action.</p>
+              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+            </button>
+          </article>
+
+          <!-- Secondary Articles 02-04 -->
+          <div class="insights-secondary">
+            <article class="insight-row" data-reveal style="--d:60ms">
+              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="when-to-invest-in-custom-software">
+                <div class="insight-thumb insight-art--stack" aria-hidden="true">
+                  <span class="ia-card ia-card--1"></span>
+                  <span class="ia-card ia-card--2"></span>
+                </div>
+                <div class="insight-row-body">
+                  <p class="insight-meta">Software Strategy <span>·</span> 6 min read</p>
+                  <h3>When should a business invest in custom software?</h3>
+                  <p class="insight-excerpt">Spreadsheets can carry a business far. This is how to recognise when a custom tool will return more than it costs.</p>
+                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </div>
+              </button>
+            </article>
+
+            <article class="insight-row" data-reveal style="--d:120ms">
+              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="website-vs-web-application">
+                <div class="insight-thumb insight-art--split" aria-hidden="true">
+                  <span class="ia-split-l"></span>
+                  <span class="ia-split-r"></span>
+                </div>
+                <div class="insight-row-body">
+                  <p class="insight-meta">Product Thinking <span>·</span> 5 min read</p>
+                  <h3>Website vs web application: what do you actually need?</h3>
+                  <p class="insight-excerpt">The two share a browser, but they are built for different jobs. A practical way to choose the right direction.</p>
+                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </div>
+              </button>
+            </article>
+
+            <article class="insight-row" data-reveal style="--d:180ms">
+              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="how-automation-improves-business-operations">
+                <div class="insight-thumb insight-art--flow" aria-hidden="true">
+                  <svg viewBox="0 0 120 80" fill="none"><path d="M4 56 C 24 56, 30 28, 52 32 S 78 60, 116 24" stroke="#c8ced7" stroke-width="1.6"/><circle cx="24" cy="46" r="3" fill="#f4f3ef"/><circle cx="56" cy="34" r="3" fill="#789ac3"/><circle cx="96" cy="36" r="3" fill="#f4f3ef"/></svg>
+                </div>
+                <div class="insight-row-body">
+                  <p class="insight-meta">Automation <span>·</span> 5 min read</p>
+                  <h3>How automation improves business operations</h3>
+                  <p class="insight-excerpt">Automation works best when it removes friction rather than adding complexity. Start with the right process.</p>
+                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+                </div>
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Expandable extra articles 05-07 -->
+        <div class="insights-more" id="insights-more" hidden>
+          <article class="insight-mini">
+            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="why-user-experience-matters">
+              <p class="insight-meta">Design <span>·</span> 5 min read</p>
+              <h3>Why user experience matters more than feature count</h3>
+              <p class="insight-excerpt">People do not choose a product because it has more buttons. They choose the one that asks less of them.</p>
+              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+            </button>
+          </article>
+          <article class="insight-mini">
+            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="building-an-mvp">
+              <p class="insight-meta">Product Development <span>·</span> 6 min read</p>
+              <h3>Building an MVP: focus on the riskiest question</h3>
+              <p class="insight-excerpt">An MVP is not a smaller version of the final product. It is the fastest honest way to learn what to build next.</p>
+              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+            </button>
+          </article>
+          <article class="insight-mini">
+            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="practical-applications-of-ai-in-business">
+              <p class="insight-meta">AI &amp; Automation <span>·</span> 6 min read</p>
+              <h3>Practical applications of AI in business</h3>
+              <p class="insight-excerpt">Useful AI starts with a specific task, real data and clear boundaries. Here are places where it can help today.</p>
+              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
@@ -1229,7 +1340,7 @@
         <div class="form-card" data-reveal style="--d:100ms">
           <div class="form-peek" aria-hidden="true">
             <span class="peek-bubble" data-peek-bubble>Say hello.</span>
-            <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
+            <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="381" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
             <span class="peek-confetti">
               <i style="--x:-58px;--y:-44px;--r:-46deg;--c:#56a8e0"></i>
               <i style="--x:52px;--y:-52px;--r:38deg;--c:#4a93c7"></i>
@@ -1283,7 +1394,7 @@
           </form>
 
           <div class="form-success" id="form-success" hidden>
-            <svg class="success-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+            <img class="success-mark" src="assets/logo.png" width="909" height="692" alt="">
             <h3 id="success-title" tabindex="-1">Thank you.</h3>
             <p id="success-text">Your inquiry has been received and saved. We will review your note and reply with a clear next step.</p>
             <div class="success-actions">
@@ -1363,8 +1474,8 @@
         <span class="footer-swan-inner">
           <span class="footer-swan-bubble" data-footer-bubble>Glide back soon!</span>
           <span class="footer-swan-art">
-            <img class="footer-swan-body" src="assets/swan-excited-body.png" width="640" height="630" alt="" data-footer-body>
-            <img class="footer-swan-wing" src="assets/swan-excited-wing.png" width="640" height="630" alt="" aria-hidden="true">
+            <img class="footer-swan-body" src="assets/swan-excited-body.png" width="640" height="640" alt="" data-footer-body>
+            <img class="footer-swan-wing" src="assets/swan-excited-wing.png" width="640" height="640" alt="" aria-hidden="true">
           </span>
         </span>
       </button>
@@ -1387,7 +1498,7 @@
         <circle class="pal-ring-progress" cx="50" cy="50" r="46" data-pal-progress/>
       </svg>
       <span class="pal-stage" data-pal-stage aria-hidden="true">
-        <img class="pal-img" src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png">
+        <img class="pal-img" src="assets/swan.png" width="381" height="600" alt="" data-blink="assets/swan-blink.png">
       </span>
     </button>
   </div>
@@ -1448,6 +1559,5 @@
   </dialog>
 
   <script src="main.js" defer></script>
-  <script type="module" src="lagoon-waves.js"></script>
 </body>
 </html>

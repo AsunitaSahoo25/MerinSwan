@@ -13,17 +13,27 @@ const LOCAL_DEV_ORIGINS = [
   "http://127.0.0.1:5173",
 ];
 
+const PRODUCTION_DEFAULT_ORIGINS = [
+  "https://mirenswan.com",
+  "https://www.mirenswan.com",
+];
+
+function normalizeOrigin(origin) {
+  return String(origin || "").trim().replace(/\/+$/, "");
+}
+
 function parseAllowedOrigins() {
   const raw = process.env.FRONTEND_URL || "http://localhost:3000";
   const configured = raw
     .split(",")
-    .map((item) => item.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
 
+  const base = Array.from(new Set([...PRODUCTION_DEFAULT_ORIGINS, ...configured]));
   if (process.env.NODE_ENV !== "production") {
-    return Array.from(new Set([...configured, ...LOCAL_DEV_ORIGINS]));
+    return Array.from(new Set([...base, ...LOCAL_DEV_ORIGINS]));
   }
-  return configured;
+  return base;
 }
 
 const app = express();
@@ -36,7 +46,7 @@ app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         return callback(null, true);
       }
       return callback(new Error("Origin not allowed by CORS"));

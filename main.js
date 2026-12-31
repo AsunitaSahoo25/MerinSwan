@@ -1658,12 +1658,12 @@
           `\nProject description:\n${about}`,
         ].filter(Boolean);
 
-        successTitle.textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
+        if (successTitle) successTitle.textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
         if (successText) {
           successText.textContent =
             "Your inquiry has been received and saved. We will review your note and reply with a clear next step.";
         }
-        successSummary.textContent = lines.join("\n");
+        if (successSummary) successSummary.textContent = lines.join("\n");
         if (copyStatus) copyStatus.textContent = "";
         if (copyBtn) copyBtn.textContent = "Copy inquiry";
 
@@ -1671,8 +1671,9 @@
         successPanel.hidden = false;
         celebrateForm();
         successPanel.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
-        successTitle.focus({ preventScroll: true });
-      } catch {
+        if (successTitle) successTitle.focus({ preventScroll: true });
+      } catch (err) {
+        console.error("Inquiry submission failed:", err);
         showFormError(
           "Unable to reach the inquiry server right now. Please check your connection and try again."
         );
@@ -1689,6 +1690,7 @@
     });
 
     copyBtn?.addEventListener("click", async () => {
+      if (!successSummary) return;
       const text = successSummary.textContent;
       let copied = false;
       if (navigator.clipboard?.writeText) {

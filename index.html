@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MIRENSWAN | Digital Engineering, Web Development &amp; Software Solutions</title>
   <meta name="description" content="MIRENSWAN designs and builds premium websites, custom software, web applications and intelligent digital solutions for growing businesses.">
+  <meta name="mirenswan-api-base" content="https://merinswan.onrender.com">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#e7eff8">
   <link rel="icon" type="image/png" href="assets/logo.png">
@@ -1211,368 +1212,82 @@
       </div>
     </section>
 
-    <!-- 10. Testimonials (Client Experiences — Honest Placeholder) -->
-    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
-      <div class="container">
-        <div class="center-head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Client Experiences</p>
-          <h2 class="section-title" id="testimonials-heading" data-split>
-            Great work begins with <em class="serif-em">great partnerships.</em>
-          </h2>
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-num">05</span>Contact</p>
+          <h2 class="section-title" id="contact-title" data-split>Tell us about your project.</h2>
+          <p class="section-lead">Share a few details below. We will read them, ask good questions and come back with a clear next step.</p>
+          <ol class="next-steps">
+            <li><span>We read your note and reply with a few questions.</span></li>
+            <li><span>A short call to talk through goals and scope.</span></li>
+            <li><span>A clear proposal with a timeline and a cost.</span></li>
+          </ol>
         </div>
 
-        <div class="honest-panel" data-reveal style="--d:100ms">
-          <div class="honest-copy">
-            <span class="honest-quote-icon" aria-hidden="true"><svg class="icon"><use href="#quote-icon"/></svg></span>
-            <h3>Real client stories will live here — <em>only when they are real.</em></h3>
-            <p>We publish testimonials with permission, using real names, real words and real context. Until then, this space stays honest and quiet.</p>
-            <a class="link-arrow" href="#contact">Start a conversation <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        <div class="form-card" data-reveal style="--d:100ms">
+          <div class="form-peek" aria-hidden="true">
+            <span class="peek-bubble" data-peek-bubble>Say hello.</span>
+            <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
+            <span class="peek-confetti">
+              <i style="--x:-58px;--y:-44px;--r:-46deg;--c:#56a8e0"></i>
+              <i style="--x:52px;--y:-52px;--r:38deg;--c:#4a93c7"></i>
+              <i style="--x:-34px;--y:-70px;--r:-22deg;--c:#7fbde9"></i>
+              <i style="--x:30px;--y:-78px;--r:28deg;--c:#56a8e0"></i>
+              <i style="--x:-72px;--y:-18px;--r:-64deg;--c:#4a93c7"></i>
+              <i style="--x:70px;--y:-22px;--r:54deg;--c:#7fbde9"></i>
+              <i style="--x:-8px;--y:-90px;--r:12deg;--c:#bcdcf3"></i>
+              <i style="--x:12px;--y:-64px;--r:-30deg;--c:#4a93c7"></i>
+            </span>
           </div>
-          <div class="honest-swan" aria-hidden="true">
-            <span class="honest-glow"></span>
-            <img src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png">
-            <span class="honest-bubble">Honest, always.</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 11. Insights (Thinking Ahead — Featured + Secondary + All 7 Readable) -->
-    <section class="section insights-section" id="insights" aria-labelledby="insights-heading">
-      <div class="container">
-        <div class="ref-head ref-head--compact" data-reveal>
-          <div class="ref-head-main">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Thinking Ahead</p>
-            <h2 class="section-title" id="insights-heading" data-split>
-              Perspectives on design, technology and <em class="serif-em">what’s next.</em>
-            </h2>
-          </div>
-          <div class="ref-head-action">
-            <button class="btn btn--ghost-dark" type="button" data-toggle-insights aria-expanded="false">View all 7 insights</button>
-          </div>
-        </div>
-
-        <div class="insights-grid">
-          <!-- Featured Article 01 -->
-          <article class="insight-featured" data-reveal>
-            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="what-makes-a-business-website-effective">
-              <div class="insight-art insight-art--clarity" aria-hidden="true">
-                <span class="ia-num">01</span>
-                <span class="ia-ring"></span>
-                <span class="ia-orb"></span>
-                <span class="ia-lines"><i></i><i></i><i></i></span>
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Priya Shah" aria-describedby="err-name">
+                <p class="field-error" id="err-name"></p>
               </div>
-              <p class="insight-meta">Web Strategy <span>·</span> 5 min read</p>
-              <h3>What makes a business website effective?</h3>
-              <p class="insight-excerpt">A beautiful website is not automatically an effective one. These are the qualities that help a site earn attention and turn it into action.</p>
-              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-            </button>
-          </article>
-
-          <!-- Secondary Articles 02-04 -->
-          <div class="insights-secondary">
-            <article class="insight-row" data-reveal style="--d:60ms">
-              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="when-to-invest-in-custom-software">
-                <div class="insight-thumb insight-art--stack" aria-hidden="true">
-                  <span class="ia-card ia-card--1"></span>
-                  <span class="ia-card ia-card--2"></span>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="err-email">
+                <p class="field-error" id="err-email"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-need">What do you need?</label>
+                <div class="select-wrap">
+                  <select id="f-need" name="need" required aria-describedby="err-need">
+                    <option value="">Choose one</option>
+                    <option>New website</option>
+                    <option>Redesign of an existing site</option>
+                    <option>Development from a design</option>
+                    <option>Help after launch</option>
+                    <option>Not sure yet</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
                 </div>
-                <div class="insight-row-body">
-                  <p class="insight-meta">Software Strategy <span>·</span> 6 min read</p>
-                  <h3>When should a business invest in custom software?</h3>
-                  <p class="insight-excerpt">Spreadsheets can carry a business far. This is how to recognise when a custom tool will return more than it costs.</p>
-                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-                </div>
-              </button>
-            </article>
-
-            <article class="insight-row" data-reveal style="--d:120ms">
-              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="website-vs-web-application">
-                <div class="insight-thumb insight-art--split" aria-hidden="true">
-                  <span class="ia-split-l"></span>
-                  <span class="ia-split-r"></span>
-                </div>
-                <div class="insight-row-body">
-                  <p class="insight-meta">Product Thinking <span>·</span> 5 min read</p>
-                  <h3>Website vs web application: what do you actually need?</h3>
-                  <p class="insight-excerpt">The two share a browser, but they are built for different jobs. A practical way to choose the right direction.</p>
-                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-                </div>
-              </button>
-            </article>
-
-            <article class="insight-row" data-reveal style="--d:180ms">
-              <button class="insight-row-btn" type="button" aria-haspopup="dialog" data-article="how-automation-improves-business-operations">
-                <div class="insight-thumb insight-art--flow" aria-hidden="true">
-                  <svg viewBox="0 0 120 80" fill="none"><path d="M4 56 C 24 56, 30 28, 52 32 S 78 60, 116 24" stroke="#c8ced7" stroke-width="1.6"/><circle cx="24" cy="46" r="3" fill="#f4f3ef"/><circle cx="56" cy="34" r="3" fill="#789ac3"/><circle cx="96" cy="36" r="3" fill="#f4f3ef"/></svg>
-                </div>
-                <div class="insight-row-body">
-                  <p class="insight-meta">Automation <span>·</span> 5 min read</p>
-                  <h3>How automation improves business operations</h3>
-                  <p class="insight-excerpt">Automation works best when it removes friction rather than adding complexity. Start with the right process.</p>
-                  <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-                </div>
-              </button>
-            </article>
-          </div>
-        </div>
-
-        <!-- Expandable extra articles 05-07 -->
-        <div class="insights-more" id="insights-more" hidden>
-          <article class="insight-mini">
-            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="why-user-experience-matters">
-              <p class="insight-meta">Design <span>·</span> 5 min read</p>
-              <h3>Why user experience matters more than feature count</h3>
-              <p class="insight-excerpt">People do not choose a product because it has more buttons. They choose the one that asks less of them.</p>
-              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-            </button>
-          </article>
-          <article class="insight-mini">
-            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="building-an-mvp">
-              <p class="insight-meta">Product Development <span>·</span> 6 min read</p>
-              <h3>Building an MVP: focus on the riskiest question</h3>
-              <p class="insight-excerpt">An MVP is not a smaller version of the final product. It is the fastest honest way to learn what to build next.</p>
-              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-            </button>
-          </article>
-          <article class="insight-mini">
-            <button class="insight-btn" type="button" aria-haspopup="dialog" data-article="practical-applications-of-ai-in-business">
-              <p class="insight-meta">AI &amp; Automation <span>·</span> 6 min read</p>
-              <h3>Practical applications of AI in business</h3>
-              <p class="insight-excerpt">Useful AI starts with a specific task, real data and clear boundaries. Here are places where it can help today.</p>
-              <span class="insight-read">Read article <svg class="icon" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. FAQ (All 12 General FAQs) -->
-    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
-      <div class="container faq-grid">
-        <div class="faq-intro" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Frequently Asked Questions</p>
-          <h2 class="section-title" id="faq-heading" data-split>
-            Clear answers <em class="serif-em">before we begin.</em>
-          </h2>
-          <p class="section-lead">If your question is not here, ask it directly. We would rather have a real conversation than make assumptions.</p>
-          <a class="link-arrow ref-head-link" href="#contact">Ask a question <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
-        </div>
-
-        <div class="faq-list" data-faq-accordion data-reveal style="--d:100ms">
-          <div class="faq-item is-open">
-            <h3><button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-p-0"><span>What services does <span class="ms-wordmark"><strong>Miren</strong><span>Swan</span></span> offer?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-0"><div class="faq-panel-inner"><p>We design and build websites, custom business software, web applications and SaaS products, UI/UX and digital product experiences, AI integrations and workflow automation, and mobile applications. Most projects combine several of these disciplines.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-1"><span>Do you build custom websites?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-1"><div class="faq-panel-inner"><p>Yes. We handle custom website design and responsive development for corporate sites, landing pages, e-commerce and content-led platforms. We can also integrate a content management system so your team can update content with confidence.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-2"><span>Can you develop custom business software?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-2"><div class="faq-panel-inner"><p>Yes. We build internal tools, customer portals, CRM and ERP-style systems, workflow platforms and database-driven applications. We start by mapping how your business works today, then design software around those real processes.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-3"><span>Do you work with startups?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-3"><div class="faq-panel-inner"><p>Yes. We work with founders at different stages, from early concepts to launched products. For an early idea, we help define the smallest useful version, test the key assumptions and build in stages so effort stays focused.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-4"><span>Can you develop SaaS platforms?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-4"><div class="faq-panel-inner"><p>Yes. We develop SaaS platforms and MVPs, including customer dashboards, admin tools, subscription flows, authentication and payment integrations. Architecture and scope are matched to your product stage and growth plans.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-5"><span>Do you offer AI integration?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-5"><div class="faq-panel-inner"><p>Yes. We integrate AI where it solves a clear problem: support assistance, document summaries, internal search, content workflows, reporting and other repetitive tasks. We favour focused use cases with clear inputs, sensible guardrails and human review where it matters.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-6"><span>Can you redesign existing websites?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-6"><div class="faq-panel-inner"><p>Yes. We review your current structure, content, visual direction, technical setup and search foundations before recommending a redesign. We can rebuild from the ground up or improve the existing experience in stages, with a careful migration plan.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-7"><span>How does your development process work?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-7"><div class="faq-panel-inner"><p>Our process has four stages: Discover, Define &amp; Design, Develop, and Launch &amp; Evolve. You see progress at each stage, with regular review points and clear decisions recorded before work moves forward.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-8"><span>How long does a project take?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-8"><div class="faq-panel-inner"><p>It depends on the scope, technical complexity, number of integrations and how quickly decisions and feedback are available. After discovery, we share a scope-based plan with stages and milestones. We do not quote a fixed timeline before we understand the work.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-9"><span>Do you offer ongoing support?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-9"><div class="faq-panel-inner"><p>Yes. After launch, we can agree a support and improvement arrangement that fits the product. The scope, response expectations and terms are agreed in writing before work begins.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-10"><span>Can you work with international clients?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-10"><div class="faq-panel-inner"><p>Yes. We work remotely with clients across time zones using shared documentation, scheduled calls and written progress updates. Clear communication and recorded decisions are built into how we work.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p-11"><span>How do I start a project?</span><span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#plus-icon"/></svg></span></button></h3>
-            <div class="faq-panel" id="faq-p-11"><div class="faq-panel-inner"><p>Use the enquiry form below and share as much as you can about the idea, challenge, rough budget and timeline. We will read it and reply to discuss the fit, open questions and a sensible next step.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. CTA & Contact -->
-    <section class="section contact" id="contact" aria-labelledby="cta-heading">
-      <div class="container">
-        <div class="cta-banner" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Have Something In Mind?</p>
-          <h2 class="cta-banner-title" id="cta-heading" data-split>
-            Let’s give your idea
-            <em class="accent-line">a magnificent form.</em>
-          </h2>
-          <p class="cta-banner-lead">Have an idea, a challenge or a digital product waiting to happen? Tell us where you want to go, and we will help you shape the way there.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-intro" data-reveal>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>What Happens Next</p>
-            <h3 class="contact-subhead">Tell us about your project.</h3>
-            <p class="section-lead">Share a few details in the form. We read every enquiry carefully and reply with honest questions and a sensible next step.</p>
-            <ol class="next-steps">
-              <li>
-                <div>
-                  <strong>We read your brief</strong>
-                  <span>We look at your goals, context and constraints with care — not a sales script.</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>We reply with useful questions</strong>
-                  <span>If something is unclear or missing, we ask. If a short call would help, we suggest one.</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>We agree the next step</strong>
-                  <span>That may be a discovery conversation, a focused proposal or a simple “not the right fit”.</span>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="form-card" id="enquiry-form" data-reveal style="--d:100ms">
-            <div class="form-peek" aria-hidden="true">
-              <span class="peek-bubble" data-peek-bubble>Shall we begin?</span>
-              <span class="peek-clip"><span class="peek-swan"><img src="assets/swan.png" width="368" height="600" alt="" data-blink="assets/swan-blink.png"></span></span>
-              <span class="peek-confetti">
-                <i style="--x:-58px;--y:-44px;--r:-46deg;--c:#789ac3"></i>
-                <i style="--x:52px;--y:-52px;--r:38deg;--c:#6489b4"></i>
-                <i style="--x:-34px;--y:-70px;--r:-22deg;--c:#9bb6d4"></i>
-                <i style="--x:30px;--y:-78px;--r:28deg;--c:#789ac3"></i>
-                <i style="--x:-72px;--y:-18px;--r:-64deg;--c:#6489b4"></i>
-                <i style="--x:70px;--y:-22px;--r:54deg;--c:#9bb6d4"></i>
-                <i style="--x:-8px;--y:-90px;--r:12deg;--c:#cddced"></i>
-                <i style="--x:12px;--y:-64px;--r:-30deg;--c:#6489b4"></i>
-              </span>
+                <p class="field-error" id="err-need"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-about">About your project</label>
+                <textarea id="f-about" name="about" rows="5" required minlength="20" placeholder="What are you building, and what should it do for your business?" aria-describedby="hint-about err-about"></textarea>
+                <p class="field-hint" id="hint-about">A few sentences are enough. 20 characters or more.</p>
+                <p class="field-error" id="err-about"></p>
+              </div>
             </div>
-
-            <div class="form-head">
-              <div>
-                <h3>Project enquiry</h3>
-                <p>Fields marked <span class="req">*</span> are required.</p>
-              </div>
-              <p class="form-privacy"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg> Your details stay private</p>
+            <div class="form-foot">
+              <button class="btn btn--primary" type="submit" data-magnetic>Send inquiry <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+              <p class="form-note">We typically respond within one business day.</p>
             </div>
+          </form>
 
-            <form class="inquiry-form" id="inquiry-form" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="f-name">Full name <span class="req">*</span></label>
-                  <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your full name" aria-describedby="err-name">
-                  <p class="field-error" id="err-name"></p>
-                </div>
-                <div class="field">
-                  <label for="f-email">Work email <span class="req">*</span></label>
-                  <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com" aria-describedby="err-email">
-                  <p class="field-error" id="err-email"></p>
-                </div>
-                <div class="field">
-                  <label for="f-company">Company name <span class="req">*</span></label>
-                  <input id="f-company" name="company" type="text" autocomplete="organization" required placeholder="Your company or project" aria-describedby="err-company">
-                  <p class="field-error" id="err-company"></p>
-                </div>
-                <div class="field">
-                  <label for="f-website">Website URL <span class="opt">(optional)</span></label>
-                  <input id="f-website" name="website" type="url" autocomplete="url" placeholder="https://" aria-describedby="err-website">
-                  <p class="field-error" id="err-website"></p>
-                </div>
-                <div class="field">
-                  <label for="f-need">Service required <span class="req">*</span></label>
-                  <div class="select-wrap">
-                    <select id="f-need" name="need" required aria-describedby="err-need">
-                      <option value="">Choose a service</option>
-                      <option>Website Development</option>
-                      <option>Custom Software</option>
-                      <option>Web Application</option>
-                      <option>SaaS Product</option>
-                      <option>UI/UX Design</option>
-                      <option>AI &amp; Automation</option>
-                      <option>Mobile Application</option>
-                      <option>Other</option>
-                    </select>
-                    <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
-                  </div>
-                  <p class="field-error" id="err-need"></p>
-                </div>
-                <div class="field">
-                  <label for="f-budget">Approximate budget <span class="req">*</span></label>
-                  <div class="select-wrap">
-                    <select id="f-budget" name="budget" required aria-describedby="err-budget">
-                      <option value="">Choose a range</option>
-                      <option>To be discussed</option>
-                      <option>Under ₹25,000</option>
-                      <option>₹25,000–₹50,000</option>
-                      <option>₹50,000–₹1,00,000</option>
-                      <option>₹1,00,000–₹3,00,000</option>
-                      <option>₹3,00,000+</option>
-                    </select>
-                    <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
-                  </div>
-                  <p class="field-error" id="err-budget"></p>
-                </div>
-                <div class="field field--full">
-                  <label for="f-timeline">Expected timeline <span class="req">*</span></label>
-                  <div class="select-wrap">
-                    <select id="f-timeline" name="timeline" required aria-describedby="err-timeline">
-                      <option value="">Choose a timeline</option>
-                      <option>As soon as possible</option>
-                      <option>Within 1–3 months</option>
-                      <option>Within 3–6 months</option>
-                      <option>6+ months</option>
-                      <option>Not sure yet</option>
-                    </select>
-                    <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
-                  </div>
-                  <p class="field-error" id="err-timeline"></p>
-                </div>
-                <div class="field field--full">
-                  <div class="field-label-row">
-                    <label for="f-about">Project description <span class="req">*</span></label>
-                    <span class="char-count" id="char-count">0 / 4000</span>
-                  </div>
-                  <textarea id="f-about" name="about" rows="5" required minlength="20" maxlength="4000" placeholder="What are you building, what problem should it solve, and what would success look like?" aria-describedby="hint-about err-about"></textarea>
-                  <p class="field-hint" id="hint-about">A few lines about your goals, scope and any existing systems are enough to start.</p>
-                  <p class="field-error" id="err-about"></p>
-                </div>
-              </div>
-              <div class="form-foot">
-                <button class="btn btn--primary" type="submit" data-magnetic>Send Project Enquiry <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-                <p class="form-note">This form is a front-end preview. It prepares a copyable enquiry summary locally.</p>
-              </div>
-            </form>
-
-            <div class="form-success" id="form-success" hidden>
-              <img class="success-mark" src="assets/logo.png" width="909" height="692" alt="">
-              <h3 id="success-title" tabindex="-1">Thank you.</h3>
-              <p id="success-text">Your enquiry is ready. This page is a front-end preview, so nothing was sent to a server yet. Copy the summary below and keep it for when a contact channel is connected.</p>
-              <h4>What you sent</h4>
-              <pre class="success-summary" id="success-summary" tabindex="0"></pre>
-              <div class="success-actions">
-                <button class="btn btn--primary" type="button" id="copy-inquiry">Copy enquiry</button>
-                <button class="btn btn--ghost-dark" type="button" id="edit-inquiry">Edit details</button>
-              </div>
-              <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="form-success" id="form-success" hidden>
+            <svg class="success-mark" aria-hidden="true"><use href="#swan-mark"/></svg>
+            <h3 id="success-title" tabindex="-1">Thank you.</h3>
+            <p id="success-text">Your inquiry has been received and saved. We will review your note and reply with a clear next step.</p>
+            <div class="success-actions">
+              <button class="btn btn--primary" type="button" id="edit-inquiry">Send another inquiry</button>
             </div>
           </div>
         </div>
@@ -1733,5 +1448,6 @@
   </dialog>
 
   <script src="main.js" defer></script>
+  <script type="module" src="lagoon-waves.js"></script>
 </body>
 </html>

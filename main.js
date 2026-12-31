@@ -1310,17 +1310,47 @@
     });
   }
 
-  /* ---------- Contact form: validation + honest success state ---------- */
+  /* ---------- Contact form: validation + API submission ---------- */
 
   const form = $("#inquiry-form");
-  const successPanel = $("#form-success");
   const formCard = $(".form-card");
+  const successPanel = $("#form-success");
+  const swanLook = $("#lagoon-swan-look");
+
+  function updateSwanLook(targetEl) {
+    if (!swanLook || !motionOn()) return;
+    if (!targetEl) {
+      swanLook.style.setProperty("--swan-neck-y", "0px");
+      swanLook.style.setProperty("--swan-neck-stretch", "1");
+      swanLook.style.setProperty("--swan-head-tilt", "0deg");
+      return;
+    }
+    const swanRect = swanLook.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+    const swanHeadY = swanRect.top + swanRect.height * 0.26;
+    const targetCy = targetRect.top + targetRect.height * 0.5;
+    const dy = targetCy - swanHeadY;
+
+    // Negative dy => target is higher than the swan's head (lift head & stretch neck)
+    // Positive dy => target is lower than the swan's head (dip head & compress/lean neck down)
+    const neckY = clamp(dy / 44, -6, 6);
+    const stretch = clamp(1 - dy / 2600, 0.96, 1.07);
+    const headTilt = clamp(dy / 45, -6, 6);
+
+    swanLook.style.setProperty("--swan-neck-y", `${neckY.toFixed(1)}px`);
+    swanLook.style.setProperty("--swan-neck-stretch", stretch.toFixed(3));
+    swanLook.style.setProperty("--swan-head-tilt", `${headTilt.toFixed(1)}deg`);
+  }
+
   const peekBubble = $("[data-peek-bubble]");
+  const editBtn = $("#edit-inquiry");
+  const copyBtn = $("#copy-inquiry");
+  const copyStatus = $("#copy-status");
 
   function celebrateForm() {
     if (!formCard) return;
-    if (peekBubble) peekBubble.textContent = "Thank you!";
-    if (motionOn()) restartClass(formCard, "is-celebrating");
+    formCard.classList.add("is-celebrating");
+    if (peekBubble) peekBubble.textContent = "Received! Thank you.";
   }
 
   function calmForm() {
@@ -1343,9 +1373,15 @@
     const charCount = $("#char-count");
     const successTitle = $("#success-title");
     const successSummary = $("#success-summary");
-    const copyBtn = $("#copy-inquiry");
-    const editBtn = $("#edit-inquiry");
-    const copyStatus = $("#copy-status");
+    const newInquiryBtn = $("#new-inquiry");
+
+    const errEls = {
+      name: $("#err-name"),
+      email: $("#err-email"),
+      service: $("#err-service"),
+      idea: $("#err-idea"),
+      timeline: $("#err-timeline"),
+    };
 
     if (charCount && fields.about.input) {
       const updateCount = () => {
@@ -1356,6 +1392,19 @@
     }
 
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    let isSubmitting = false;
+
+    function getCheckedValue(groupName) {
+      const checked = form.querySelector(`input[name="${groupName}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function updateIdeaMeter() {
+      if (!ideaMeter) return;
+      const len = ideaInput.value.trim().length;
+      ideaMeter.textContent = len === 1 ? "1 character" : `${len} characters`;
+      ideaMeter.classList.toggle("is-ready", len > 0);
+    }
 
     const validators = {
       name: (value) => (value.trim().length < 2 ? "Please enter your full name." : ""),
@@ -1409,10 +1458,66 @@
       return !message;
     }
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitBtnDefaultHtml = submitBtn ? submitBtn.innerHTML : "";
+    const successText = $("#success-text");
+
+    let formAlert = $("#form-error");
+    if (!formAlert) {
+      formAlert = document.createElement("div");
+      formAlert.id = "form-error";
+      formAlert.className = "form-alert";
+      formAlert.setAttribute("role", "alert");
+      formAlert.hidden = true;
+      const foot = form.querySelector(".form-foot");
+      if (foot) form.insertBefore(formAlert, foot);
+      else form.appendChild(formAlert);
+    }
+
+    function showFormError(message) {
+      if (!formAlert) return;
+      formAlert.textContent = message || "";
+      formAlert.hidden = !message;
+    }
+
+    function setSubmitting(loading) {
+      isSubmitting = loading;
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.setAttribute("aria-busy", loading ? "true" : "false");
+      if (loading) {
+        submitBtn.textContent = "Sending inquiry...";
+      } else {
+        submitBtn.innerHTML = submitBtnDefaultHtml;
+      }
+    }
+
+    function getInquiryEndpoint() {
+      const metaBase = document.querySelector('meta[name="mirenswan-api-base"]')?.getAttribute("content");
+      const configured =
+        (typeof window.MIRENSWAN_API_URL === "string" && window.MIRENSWAN_API_URL.trim()) ||
+        (typeof window.API_BASE === "string" && window.API_BASE.trim()) ||
+        (typeof metaBase === "string" && metaBase.trim());
+      if (configured) {
+        const base = configured.replace(/\/+$/, "");
+        return base.endsWith("/api/inquiries") ? base : `${base}/api/inquiries`;
+      }
+      if (window.location.protocol === "file:") {
+        return "http://localhost:5001/api/inquiries";
+      }
+      if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+        if (window.location.port !== "5001") {
+          return `${window.location.protocol}//${window.location.hostname}:5001/api/inquiries`;
+        }
+      }
+      return "/api/inquiries";
+    }
+
     Object.entries(fields).forEach(([key, entry]) => {
       if (!entry.input) return;
       const { input } = entry;
       input.addEventListener("input", () => {
+        showFormError("");
         if (input.closest(".field").classList.contains("has-error")) validateField(key);
       });
       input.addEventListener("blur", () => {
@@ -1420,17 +1525,21 @@
       });
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
 
-      let firstInvalid = null;
-      Object.keys(fields).forEach((key) => {
+      showFormError("");
+
+      let firstInvalidInput = null;
+      Object.entries(fields).forEach(([key, entry]) => {
+        if (!entry.input) return;
         const ok = validateField(key);
-        if (!ok && !firstInvalid) firstInvalid = fields[key].input;
+        if (!ok && !firstInvalidInput) firstInvalidInput = entry.input;
       });
 
-      if (firstInvalid) {
-        firstInvalid.focus();
+      if (firstInvalidInput) {
+        firstInvalidInput.focus();
         return;
       }
 
@@ -1443,47 +1552,105 @@
       const timeline = fields.timeline.input ? fields.timeline.input.value : "";
       const about = fields.about.input.value.trim();
 
-      const lines = [
-        `Full name: ${name}`,
-        `Work email: ${email}`,
-        company ? `Company: ${company}` : "",
-        website ? `Website: ${website}` : "",
-        `Service: ${need}`,
-        budget ? `Approximate budget: ${budget}` : "",
-        timeline ? `Expected timeline: ${timeline}` : "",
-        `\nProject description:\n${about}`,
-      ].filter(Boolean);
+      setSubmitting(true);
 
-      successTitle.textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
-      successSummary.textContent = lines.join("\n");
-      copyStatus.textContent = "";
-      copyBtn.textContent = "Copy enquiry";
+      try {
+        const response = await fetch(getInquiryEndpoint(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            service: need,
+            description: about,
+          }),
+        });
 
-      form.hidden = true;
-      successPanel.hidden = false;
-      celebrateForm();
-      successPanel.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
-      successTitle.focus({ preventScroll: true });
+        let result = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        if (!response.ok || !result?.ok) {
+          if (result?.errors && typeof result.errors === "object") {
+            const fieldMap = {
+              name: "name",
+              email: "email",
+              service: "need",
+              description: "about",
+              need: "need",
+              about: "about",
+            };
+            let firstServerInput = null;
+            Object.entries(result.errors).forEach(([key, msg]) => {
+              const mappedKey = fieldMap[key] || key;
+              if (fields[mappedKey]?.input) {
+                setFieldError(mappedKey, String(msg));
+                if (!firstServerInput) firstServerInput = fields[mappedKey].input;
+              }
+            });
+            if (firstServerInput) firstServerInput.focus();
+          }
+          showFormError(
+            result?.error || "We couldn't send your inquiry right now. Please try again in a moment."
+          );
+          return;
+        }
+
+        const lines = [
+          `Reference ID: ${result.id}`,
+          `Full name: ${name}`,
+          `Work email: ${email}`,
+          company ? `Company: ${company}` : "",
+          website ? `Website: ${website}` : "",
+          `Service: ${need}`,
+          budget ? `Approximate budget: ${budget}` : "",
+          timeline ? `Expected timeline: ${timeline}` : "",
+          `\nProject description:\n${about}`,
+        ].filter(Boolean);
+
+        successTitle.textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
+        if (successText) {
+          successText.textContent =
+            "Your inquiry has been received and saved. We will review your note and reply with a clear next step.";
+        }
+        successSummary.textContent = lines.join("\n");
+        if (copyStatus) copyStatus.textContent = "";
+        if (copyBtn) copyBtn.textContent = "Copy inquiry";
+
+        form.hidden = true;
+        successPanel.hidden = false;
+        celebrateForm();
+        successPanel.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+        successTitle.focus({ preventScroll: true });
+      } catch {
+        showFormError(
+          "Unable to reach the inquiry server right now. Please check your connection and try again."
+        );
+      } finally {
+        setSubmitting(false);
+      }
     });
 
-    editBtn.addEventListener("click", () => {
+    editBtn?.addEventListener("click", () => {
       successPanel.hidden = true;
       form.hidden = false;
       calmForm();
       fields.name.input.focus();
     });
 
-    copyBtn.addEventListener("click", async () => {
+    copyBtn?.addEventListener("click", async () => {
       const text = successSummary.textContent;
       let copied = false;
-
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
+      if (navigator.clipboard?.writeText) {
+        try {
           await navigator.clipboard.writeText(text);
           copied = true;
+        } catch {
+          copied = false;
         }
-      } catch {
-        copied = false;
       }
 
       if (!copied) {
@@ -1494,9 +1661,11 @@
         selection.addRange(range);
       }
 
-      copyStatus.textContent = copied
-        ? "Copied. Keep it safe until a real contact channel is connected."
-        : "The summary is selected. Press Ctrl or Cmd + C to copy it.";
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? "Copied to your clipboard."
+          : "The summary is selected. Press Ctrl or Cmd + C to copy it.";
+      }
       copyBtn.textContent = copied ? "Copied" : "Select again";
       window.setTimeout(() => {
         copyBtn.textContent = "Copy enquiry";

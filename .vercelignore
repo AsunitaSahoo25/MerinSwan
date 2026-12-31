@@ -1,0 +1,5 @@
+backend/
+data/
+server.mjs
+.git/
+.DS_Store
